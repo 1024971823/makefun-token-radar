@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {auditMintPlans,mintPlanEvidence} from './plan-audit.mjs';
 import {ageDays,buildBoard,calibrateModel,isRankable,MODEL,MODEL_VERSION,momentum,parseSnapshot,scoreProtocol,seasonedTvl,tvlShape} from '../lib/model.ts';
 const snapshot=parseSnapshot(readFileSync(process.argv[2]||'/home/hatch/workspace/makefun/kit/token-radar-01-kit/input/snapshot.json','utf8'));
 const {model,calibration}=calibrateModel(snapshot),board=buildBoard(snapshot,model),index=new Map(snapshot.protocols.map(p=>[p.slug,p]));
@@ -16,7 +17,29 @@ const shared=calibration.peers[0],original=index.get(shared.slug),duplicate={...
 assert.equal(calibrateModel({...snapshot,protocols:[...snapshot.protocols,duplicate]}).model.tvl_anchor,model.tvl_anchor,'shared token counted twice');
 const outlier=calibration.peers.reduce((a,b)=>residual(a)>residual(b)?a:b);
 assert.equal(calibrateModel({...snapshot,protocols:snapshot.protocols.map(p=>p.slug===outlier.slug?{...p,mcap_usd:p.mcap_usd*1e6}:p)}).model.tvl_anchor,model.tvl_anchor,'one already-extreme multiple moved the median');
-for(const row of board){const p=index.get(row.slug),score=scoreProtocol(p,snapshot.as_of,model);assert.equal(row.implied_value_usd,score.implied);assert(isRankable(p,snapshot.watchlist.includes(p.slug)));assert(row.model.growth_score>=.8026&&row.model.growth_score<=1.1974);assert(row.plan.spend_cap_usd===row.plan.gas_cap_usd+row.plan.product_fee_cap_usd);assert(row.plan.active_minutes===70+5*Math.ceil(row.plan.hold_days/7));for(const step of row.farm_steps){assert(step.includes(' Cost: ')&&step.includes('. Time: '));assert(step.length>=20&&step.length<=600);}}
+for(const row of board){const p=index.get(row.slug),score=scoreProtocol(p,snapshot.as_of,model);assert.equal(row.implied_value_usd,score.implied);assert(isRankable(p,snapshot.watchlist.includes(p.slug)));assert(row.model.growth_score>=.8026&&row.model.growth_score<=1.1974);assert(row.plan.spend_cap_usd===row.plan.gas_cap_usd+row.plan.product_fee_cap_usd);if(!row.plan.transaction_budget)assert(row.plan.active_minutes===70+5*Math.ceil(row.plan.hold_days/7));for(const step of row.farm_steps){assert(step.includes(' Cost: ')&&step.includes('. Time: '));assert(step.length>=20&&step.length<=600);}}
+const mintRows=board.filter(r=>r.plan.workflow==='Collateralized mint'),planAudit=auditMintPlans(board);
+assert(mintRows.length>0);assert.equal(planAudit.fully_budgeted_plans,mintRows.length);assert.equal(planAudit.gas_allowance_shortfall_usd,0);
+for(const row of mintRows){
+  const e=mintPlanEvidence(row),ledger=row.plan.transaction_budget;
+  assert(ledger,`${row.slug}: no inspectable action budget`);assert.equal(ledger.gas_action_cap_usd,e.unit);
+  assert.equal(ledger.stages.length,4);assert.deepEqual(ledger.stages.map(s=>s.actions.length),e.counts);
+  assert.deepEqual(ledger.stages.map(s=>s.active_minutes),e.minutes.slice(1));
+  assert(ledger.stages.every(s=>s.actions.every(a=>typeof a==='string'&&a.length>10)));
+  assert.equal(row.plan.setup_actions,e.counts[1]);assert.equal(row.plan.exit_actions,e.counts[3]);
+  assert(row.farm_steps[0].includes('research-only'));assert(row.farm_steps[2].includes('reserve all minted tokens for repayment'));
+  assert(row.farm_steps[3].includes('25% of debt'));assert(row.farm_steps[3].includes("protocol's stricter limit"));
+  // A regression to the old single funding call, two-action setup, one-action
+  // probe and three-action exit must fail despite internally consistent totals.
+  const legacy=structuredClone(row),unit=e.unit;
+  legacy.plan.gas_cap_usd=7*unit;legacy.plan.spend_cap_usd=7*unit+legacy.plan.product_fee_cap_usd;
+  legacy.farm_steps[1]=legacy.farm_steps[1].replace(/funding gas up to \$\d+ for \d+ funding actions/,`funding gas up to $${unit} for 1 funding actions`);
+  legacy.farm_steps[2]=legacy.farm_steps[2].replace(/gas up to \$\d+ for \d+ setup actions/,`gas up to $${2*unit} for 2 setup actions`);
+  legacy.farm_steps[3]=legacy.farm_steps[3].replace(/gas up to \$\d+ for \d+ probe actions/,`gas up to $${unit} for 1 probe actions`);
+  legacy.farm_steps[5]=legacy.farm_steps[5].replace(/gas up to \$\d+ for \d+ exit\/revoke actions/,`gas up to $${3*unit} for 3 exit/revoke actions`);
+  const regressed=mintPlanEvidence(legacy);assert(regressed.consistent);assert(!regressed.covered);assert.equal(regressed.shortfall,6*unit);
+}
+console.log(`PASS farm realism: ${planAudit.fully_budgeted_plans}/${mintRows.length} mint plans cover the debt lifecycle; stage text, gas, time and action ledgers reconcile; legacy underbudget is rejected`);
 const p=index.get(board[0].slug),score=scoreProtocol(p,snapshot.as_of,model);
 assert.equal(scoreProtocol({...p,name:'Unrelated identity',slug:'unrelated',category:'Lending',chains:['Only one']},snapshot.as_of,model).implied,score.implied,'identity, category or chain count changed valuation');
 assert(!isRankable({...p,category:'CEX'},true));assert(!isRankable({...p,name:'Wrapped Example'},true));assert(!isRankable({...p,symbol:'LIVE'}));assert(!isRankable({...p,gecko_id:'recorded-token'}));assert(!isRankable({...p,mcap_usd:1}));
@@ -51,7 +74,7 @@ assert(markup.includes(`${board.length} protocols`));
 Object.assign(ui.state,{view:'board',category:'Risk Curators',chain:'Base',scope:'watchlist'});const expected=board.filter(r=>r.category==='Risk Curators'&&r.chains.includes('Base')&&snapshot.watchlist.includes(r.slug));assert.equal(ui.filtered().length,expected.length);ui.render();for(const r of expected)assert(markup.includes(`data-detail="${r.slug}"`));assert(markup.includes(`${expected.length} / ${board.length} match`));
 Object.assign(ui.state,{category:'all',chain:'all',scope:'all',q:'zzzz-no-such-protocol'});ui.render();assert(markup.includes('No matching protocols'));
 Object.assign(ui.state,{q:'',sort:'tvl',dir:1});const ordered=ui.sorted(ui.filtered());for(let i=1;i<ordered.length;i++)assert(ordered[i].tvl_usd>=ordered[i-1].tvl_usd);
-for(const row of board){Object.assign(ui.state,{view:'detail',slug:row.slug});ui.render();assert(markup.includes(usd(row.implied_value_usd)));assert(markup.includes('✓ Recomputed'));assert.equal((markup.match(/<li>/g)||[]).length,6);assert(!/undefined|NaN|Value mismatch/.test(markup));}
+for(const row of board){Object.assign(ui.state,{view:'detail',slug:row.slug});ui.render();assert(markup.includes(usd(row.implied_value_usd)));assert(markup.includes('✓ Recomputed'));assert.equal((markup.match(/<li>/g)||[]).length,6);assert(!/undefined|NaN|Value mismatch/.test(markup));if(row.plan.transaction_budget){assert(markup.includes('Gas action budget · 13 calls'));assert(markup.includes('research-only: $0 spend / 15 min'));for(const stage of row.plan.transaction_budget.stages){assert(markup.includes(stage.stage+' · up to '+stage.actions.length+' calls'));for(const action of stage.actions)assert(markup.includes(action));}}else assert(!markup.includes('class="transactionbudget"'));}
 Object.assign(ui.state,{view:'model'});ui.render();assert(markup.includes(board.length+' / '+board.length));assert(markup.includes('Matches to &lt;')||markup.includes('Matches to <'));assert(!/undefined|NaN|Mismatch/.test(markup));
 assert(markup.includes('Peer dispersion & influence'));assert.equal((markup.match(/class="peerbin"/g)||[]).length,7);assert(markup.includes((calibration.anchor_q3_usd/calibration.anchor_q1_usd).toFixed(2)+'× range'));
 for(const p of calibration.peers)assert(markup.includes(p.slug),'peer omitted from residual inspection');
