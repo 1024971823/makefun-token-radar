@@ -1,8 +1,8 @@
-// Token Radar v1 build entry. Node 22 standard library only; deterministic snapshot -> artifacts.
+// Token Radar v1.3 build entry. Node 22 standard library only; deterministic snapshot -> artifacts.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { boardIssue, buildRadar, dataScript, parseSnapshot } from './lib/model.ts';
+import { boardIssue, buildRadar, calibrateModel, dataScript, MODEL_VERSION, parseSnapshot } from './lib/model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
 
 const here=fileURLToPath(new URL('.',import.meta.url));
@@ -15,7 +15,8 @@ const inputFile=inputArg.endsWith('.json')?inputArg:join(inputArg,'snapshot.json
 if(!existsSync(inputFile)){process.stderr.write(`token radar: no snapshot at ${inputFile}\n`);process.exit(2);}
 const out=arg('output',process.env.MAKEFUN_OUTPUT_DIR??'/output');
 const snapshot=parseSnapshot(readFileSync(inputFile,'utf8'));
-const {board,radar}=buildRadar(snapshot);
+const {model,calibration}=calibrateModel(snapshot);
+const {board,radar}=buildRadar(snapshot,model,calibration);
 const issue=boardIssue(board,snapshot);
 if(issue){process.stderr.write(`token radar: ${issue}\n`);process.exit(1);}
 mkdirSync(out,{recursive:true});
@@ -23,6 +24,8 @@ writeFileSync(join(out,'board.json'),`${JSON.stringify({rows:board})}\n`);
 writeFileSync(join(out,'data.js'),dataScript(radar));
 function copyDir(from:string,to:string):string[]{mkdirSync(to,{recursive:true});const copied:string[]=[];for(const name of readdirSync(from).sort()){if(name.startsWith('.'))continue;const src=join(from,name);if(statSync(src).isFile()){if(!NAME.test(name))throw new Error(`invalid artifact name ${name}`);copyFileSync(src,join(to,name));copied.push(name);}}return copied;}
 copyDir(join(here,'dashboard'),join(out,'dashboard'));
+// Include calibration evidence in the source dossier; the complete board stays in data.js.
+writeFileSync(join(out,'dashboard','model-audit.js'),`window.RADAR_AUDIT=${JSON.stringify({model_version:MODEL_VERSION,as_of:snapshot.as_of,model,calibration,rank1:board[0]})};\n`);
 const screenshots=copyDir(join(here,'screenshots'),join(out,'screenshots'));
 if(screenshots.length<3)throw new Error(`screenshots/ needs 3 images; found ${screenshots.length}`);
 writeFileSync(join(out,'dossier.json'),buildDossier(out,{text_max_bytes:TEXT_MAX_BYTES,screenshots:SCREENSHOT_CAPS,dashboard:{max_files:400,max_bytes:4_194_304}}));

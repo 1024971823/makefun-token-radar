@@ -1,0 +1,53 @@
+{
+  "model_version": "radar-v1.3",
+  "engine": "Chrome/159.0.8154.58",
+  "viewport": {
+    "width": 1440,
+    "height": 1200
+  },
+  "inputs": {
+    "board.json": "e471e68d5836dae45744583d95c017506f2d0a306df92eb9ee2c407f5aafaeeb",
+    "data.js": "70f004f58d1adf3fdfe81f794b6b2dca732d326f54955d6063efd5be06ff932c",
+    "dashboard/app.css": "327a8dc8107e8edf4a5e2180b7b61f41493aeb4f0f1a6e8d5ef3653d593f5f94",
+    "dashboard/app.js": "c824b54da44f2ee19b7ee3413ae28e01124903c36fd2019137c8b056f0ad9fa4",
+    "dashboard/index.html": "d2020b57713be6ef14703650281c4dc147e35b86e221e38e47b1bdeb9dee3c70",
+    "dashboard/model-audit.js": "a653bd73b3b6d9d711c8f01348799d5cc3047888e581757d65fd8d3dc1e7d06e"
+  },
+  "images": {
+    "01-board.png": "1b10346395aab3b63d74677106be38ba92eaa0fa2a417333027c47eb48faec2d",
+    "02-detail-rank-1.png": "c155be38bd202168a1962b5ebf9733b1239d0bc0bf6ceb271ef32a14a0357609",
+    "03-filtered.png": "5481b12f196683ede629024a66a15ae2eeb2f2edfe39018b99e2209c0cec8a0f"
+  },
+  "views": [
+    {
+      "name": "01-board.png",
+      "view": "board",
+      "hash": "#/board",
+      "checks": [
+        "All ranked rows match board.json order",
+        "Rank 1 name and exact value match",
+        "No horizontal page overflow"
+      ]
+    },
+    {
+      "name": "02-detail-rank-1.png",
+      "view": "detail",
+      "hash": "#/detail/steakhouse-financial",
+      "checks": [
+        "Rank 1 opened through the board",
+        "Exact value and six farm strings match board.json",
+        "Full six-step plan fits the viewport"
+      ]
+    },
+    {
+      "name": "03-filtered.png",
+      "view": "filtered",
+      "hash": "#/board?category=Risk+Curators&chain=Base&scope=watchlist",
+      "checks": [
+        "7 combined category/network/watchlist matches",
+        "Original global ranks preserved",
+        "Selected controls and rows agree"
+      ]
+    }
+  ]
+}
