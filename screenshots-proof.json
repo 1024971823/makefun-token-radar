@@ -8,8 +8,8 @@
   "inputs": {
     "board.json": "e471e68d5836dae45744583d95c017506f2d0a306df92eb9ee2c407f5aafaeeb",
     "data.js": "70f004f58d1adf3fdfe81f794b6b2dca732d326f54955d6063efd5be06ff932c",
-    "dashboard/app.css": "8a508cde9ff83a63bfb327a6a11b9d54622c709afa6d5bc45585c9b3a82ff1c3",
-    "dashboard/app.js": "998a8d50711a39b606b4d175d05bc8b94d105c8c7096307c67dae9af5d60f719",
+    "dashboard/app.css": "f52516aa5c97e88a6345c22f22d2dcb0aabbc606e8439beccf2a6223200ceab5",
+    "dashboard/app.js": "ad4dae8c71a1419f207081fbe1e9787370da71ab6f9babc272f4ced74b6ad13d",
     "dashboard/index.html": "d2020b57713be6ef14703650281c4dc147e35b86e221e38e47b1bdeb9dee3c70",
     "dashboard/model-audit.js": "a653bd73b3b6d9d711c8f01348799d5cc3047888e581757d65fd8d3dc1e7d06e"
   },

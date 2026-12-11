@@ -35,8 +35,17 @@ const location={hash:'#/board'},window={addEventListener(event,fn){handlers[even
 const context=vm.createContext({window,document:{getElementById(id){return id==='app'?app:null;},querySelectorAll(){return[];}},location,history:{replaceState(){}},scrollTo(){},URLSearchParams,Intl});
 vm.runInContext(readFileSync('out/data.js','utf8'),context);vm.runInContext(readFileSync('out/dashboard/model-audit.js','utf8'),context);
 const source=readFileSync('dashboard/app.js','utf8');
-vm.runInContext(source.replace('\n})();','\nwindow.TEST={impliedOf,peerAnchor,valueParts,state,filtered,sorted,render,matches,peerMatch};\n})();'),context);
+vm.runInContext(source.replace('\n})();','\nwindow.TEST={impliedOf,peerAnchor,distribution,valueParts,state,filtered,sorted,render,matches,peerMatch};\n})();'),context);
 const ui=window.TEST;assert(ui,'frontend test instrumentation not installed');assert.equal(ui.matches,board.length);assert(ui.peerMatch);assert.equal(window.RADAR.model_version,MODEL_VERSION);
+const dist=ui.distribution;
+assert.equal(dist.peers.length,calibration.sample_size);assert.equal(dist.bins.reduce((n,b)=>n+b.count,0),calibration.sample_size,'histogram lost a peer');
+const edges=[0,1e6,3e6,1e7,3e7,1e8,3e8,Infinity];
+for(let i=0;i<dist.bins.length;i++)assert.equal(dist.bins[i].count,sorted.filter(x=>x>=edges[i]&&x<edges[i+1]).length,'peer in wrong residual bin');
+assert.equal(dist.q1,calibration.anchor_q1_usd);assert.equal(dist.q3,calibration.anchor_q3_usd);
+assert.equal(dist.minimum,sorted[0]);assert.equal(dist.maximum,sorted.at(-1));
+const omitted=calibration.peers.map(p=>calibrateModel({...snapshot,protocols:snapshot.protocols.filter(x=>x.slug!==p.slug)}).model.tvl_anchor);
+assert.equal(dist.leaveMin,Math.min(...omitted));assert.equal(dist.leaveMax,Math.max(...omitted));
+for(let i=1;i<dist.peers.length;i++)assert(dist.peers[i-1].residual<=dist.peers[i].residual);
 for(const row of board)assert.equal(ui.impliedOf(row),row.implied_value_usd,`${row.slug}: frontend arithmetic mismatch`);
 assert(markup.includes(`${board.length} protocols`));
 Object.assign(ui.state,{view:'board',category:'Risk Curators',chain:'Base',scope:'watchlist'});const expected=board.filter(r=>r.category==='Risk Curators'&&r.chains.includes('Base')&&snapshot.watchlist.includes(r.slug));assert.equal(ui.filtered().length,expected.length);ui.render();for(const r of expected)assert(markup.includes(`data-detail="${r.slug}"`));assert(markup.includes(`${expected.length} / ${board.length} match`));
@@ -44,6 +53,8 @@ Object.assign(ui.state,{category:'all',chain:'all',scope:'all',q:'zzzz-no-such-p
 Object.assign(ui.state,{q:'',sort:'tvl',dir:1});const ordered=ui.sorted(ui.filtered());for(let i=1;i<ordered.length;i++)assert(ordered[i].tvl_usd>=ordered[i-1].tvl_usd);
 for(const row of board){Object.assign(ui.state,{view:'detail',slug:row.slug});ui.render();assert(markup.includes(usd(row.implied_value_usd)));assert(markup.includes('✓ Recomputed'));assert.equal((markup.match(/<li>/g)||[]).length,6);assert(!/undefined|NaN|Value mismatch/.test(markup));}
 Object.assign(ui.state,{view:'model'});ui.render();assert(markup.includes(board.length+' / '+board.length));assert(markup.includes('Matches to &lt;')||markup.includes('Matches to <'));assert(!/undefined|NaN|Mismatch/.test(markup));
+assert(markup.includes('Peer dispersion & influence'));assert.equal((markup.match(/class="peerbin"/g)||[]).length,7);assert(markup.includes((calibration.anchor_q3_usd/calibration.anchor_q1_usd).toFixed(2)+'× range'));
+for(const p of calibration.peers)assert(markup.includes(p.slug),'peer omitted from residual inspection');
 Object.assign(ui.state,{view:'live',category:'all',chain:'all',scope:'all',q:'',sort:'mcap'});ui.render();assert(markup.includes('Recorded token market caps'));assert(!markup.includes('data-detail='));
-console.log(`PASS frontend logic: every value and detail template, peer median, combined filters, sorting, empty and trading-token views (no Chromium render claimed)`);
+console.log(`PASS frontend logic: every value and detail template, peer median, all histogram bins and influence bounds, combined filters, sorting, empty and trading-token views (no Chromium render claimed)`);
 function usd(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);}

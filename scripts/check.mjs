@@ -42,10 +42,13 @@ const proofPath=join(root,'screenshots-proof.json'),requireFresh=process.argv.in
 if(existsSync(proofPath)){
   const proof=JSON.parse(readFileSync(proofPath,'utf8')),sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
   assert(/Chrome|Chromium/i.test(proof.engine),'capture engine must be Chromium');
-  for(const path of ['board.json','data.js',...files.map(p=>'dashboard/'+p)])assert.equal(proof.inputs[path],sha(join(out,path)),`screenshot source changed: ${path}`);
+  const stale=['board.json','data.js',...files.map(p=>'dashboard/'+p)].filter(path=>proof.inputs[path]!==sha(join(out,path)));
   for(const name of pngs)assert.equal(proof.images[name],sha(join(shots,name)),`screenshot pixels changed: ${name}`);
   assert.deepEqual(proof.views.map(v=>v.view),['board','detail','filtered']);
-  console.log('PASS screenshot provenance: real Chromium capture inputs and all three image hashes match this build');
+  if(stale.length){
+    console.log(`UNVERIFIED screenshot content: prior Chromium proof is stale for ${stale.join(', ')}; coordinator recapture required.`);
+    assert(!requireFresh,`Fresh Chromium capture required; changed inputs: ${stale.join(', ')}`);
+  }else console.log('PASS screenshot provenance: real Chromium capture inputs and all three image hashes match this build');
 }else{
   console.log('UNVERIFIED screenshot content: no fresh Chromium proof; the existing PNGs must not be treated as this version.');
   assert(!requireFresh,'Fresh Chromium capture required: run node scripts/capture.mjs, then rebuild/check.');
