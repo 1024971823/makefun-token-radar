@@ -1,0 +1,7 @@
+{
+  "status": null,
+  "signal": "SIGABRT",
+  "error": "spawnSync /opt/meta-chromium/chrome EPERM",
+  "stderr": "[11:11:1211/135542.020077:FATAL:content/browser/sandbox_host_linux.cc:41] Check failed: . shutdown: Operation not permitted (1)\n",
+  "stdout": ""
+}

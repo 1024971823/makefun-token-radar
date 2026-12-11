@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/token-radar-01/1024971823/makefun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/1024971823/makefun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-Token Radar uses the v1.3 peer-calibrated value model described in [MODEL.md](MODEL.md) to rank 171 pre-token protocols by implied value from a frozen DefiLlama snapshot. The dashboard supports sorting, combined search, category and chain filtering, and protocol detail views with value breakdowns. Each ranked protocol includes a six-step farm plan with a $50 principal cap, a shared spend ceiling, a withdrawal test and an explicit exit. The dollar scale comes from 84 distinct recorded-token peers; one-week TVL spikes are seasoned before valuation.
+Token Radar v2 ranks 189 pre-token candidates using a Huber size-curve value fit × a fitted token-record proxy. The evidence-first dashboard includes held-out metrics, a complete 758-record ledger, bootstrap rank ranges, scenario farm economics and eight-step plans. All 40 watchlist protocols are covered. The snapshot has no real launch dates; odds are cross-sectional proxies and residual bands are uncalibrated. See [MODEL.md](MODEL.md) for formulas, independent validation and limitations.
 
 ## Run it
 

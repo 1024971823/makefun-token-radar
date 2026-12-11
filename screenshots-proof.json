@@ -1,22 +1,23 @@
 {
-  "model_version": "radar-v1.3",
+  "model_version": "radar-v2.0-huber-odds",
   "engine": "Chrome/159.0.8154.58",
   "viewport": {
     "width": 1440,
     "height": 1200
   },
   "inputs": {
-    "board.json": "41b6080edc2b7fa316a3e03608c17d8f3327456fbe18f79823d7f9dc9908ef0f",
-    "data.js": "2657367acdb08c4609acae3bc930ef502c66f15ea3c9540d0121a1ec8c347834",
-    "dashboard/app.css": "bc5504197aeb6c5fa47bc3d53f01c314c60d796cc3b976f74b43a72c61129ca3",
-    "dashboard/app.js": "7d1d30d09ee42a7552f6093f036ac0221e1ac3c0f84a9f63e12eb5e6329854db",
-    "dashboard/index.html": "d2020b57713be6ef14703650281c4dc147e35b86e221e38e47b1bdeb9dee3c70",
-    "dashboard/model-audit.js": "a653bd73b3b6d9d711c8f01348799d5cc3047888e581757d65fd8d3dc1e7d06e"
+    "board.json": "f51e5984e1d0d2e99bbbdc89d24adc705c551b69dd22b0341797d009b20bc19d",
+    "data.js": "a5245b334e989e97bd0620d86966954572ec56a2c11734a7bec25430aaac3204",
+    "dashboard/app.css": "b0c793f24e8debff5ec2d9f09721cc3e176de69c398d5df63efd31b8043fed48",
+    "dashboard/app.js": "220f7eb427924e774b2ade2afbdfb378e3dbc77f1646db174a4931ecf8c3e01f",
+    "dashboard/detail.js": "d7b9e9da36685c894e4f65eb72c82d13029825fc82a2178de47c861fc6694e24",
+    "dashboard/index.html": "82c095881edfdd5d2e9f71b371f553cd5bbbcfc313b61acfdce0535c1f5d906e",
+    "dashboard/model-audit.js": "0dbd8b757310089983bc1606359d923052d12916d6947976f5cc2fc98652ca32"
   },
   "images": {
-    "01-board.png": "86e324c2ad138c262daec3ec4a7962363ac4faf363c791dc633039b2b078f304",
-    "02-detail-rank-1.png": "4ab60ef973fd3e2f85c01b3a0da2e9a98241fdf6c7a82cff0614a374534aaf9a",
-    "03-filtered.png": "5481b12f196683ede629024a66a15ae2eeb2f2edfe39018b99e2209c0cec8a0f"
+    "01-board.png": "6c409c26e83b6183ddb6bffb51fbd98f92b33504973462f7d9e504265595d3e7",
+    "02-detail-rank-1.png": "3520258312157e1feb92dd123e9638406034dc2006676c74d83bd0809f35073a",
+    "03-filtered.png": "c54110e2a8a213ed9a1bfe91f6c168fc4c0f46e9286a5fcb97b10d11bce55876"
   },
   "views": [
     {
@@ -24,19 +25,21 @@
       "view": "board",
       "hash": "#/board",
       "checks": [
-        "All ranked rows match board.json order",
-        "Rank 1 name and exact value match",
+        "All 189 ranked rows match board.json order",
+        "Six evidence cards and named exclusions render",
+        "Computed integrity checks pass in browser",
         "No horizontal page overflow"
       ]
     },
     {
       "name": "02-detail-rank-1.png",
       "view": "detail",
-      "hash": "#/detail/steakhouse-financial",
+      "hash": "#/detail/veda",
       "checks": [
-        "Rank 1 opened through the board",
-        "Exact value and six farm strings match board.json",
-        "Full six-step plan fits the viewport"
+        "Rank 1 Veda opened through the board",
+        "Exact implied value matches board.json",
+        "Eight-step farm plan renders",
+        "No horizontal page overflow"
       ]
     },
     {

@@ -1,0 +1,9 @@
+PASS screenshot format 01-board.png: 1440x1200, 216924 bytes
+PASS screenshot format 02-detail-rank-1.png: 1440x1200, 283814 bytes
+PASS screenshot format 03-filtered.png: 1440x1200, 194035 bytes
+PASS board: 189 unique rows, ranks 1..189, descending implied value
+PASS coverage: 40/40 watchlist slugs
+PASS farm plans: 189 rows, 8 steps each, 20..600 characters
+PASS dashboard: app.css, app.js, detail.js, index.html, model-audit.js; 59236 source bytes; no HTTP URLs
+PASS dossier: 987846 bytes and byte-identical to buildDossier
+UNVERIFIED screenshot content: prior Chromium proof is stale for board.json, data.js, dashboard/app.css, dashboard/app.js, dashboard/detail.js, dashboard/index.html, dashboard/model-audit.js; coordinator recapture required.

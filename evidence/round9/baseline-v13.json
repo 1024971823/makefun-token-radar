@@ -1,0 +1,860 @@
+{
+  "board_sha256": "41b6080edc2b7fa316a3e03608c17d8f3327456fbe18f79823d7f9dc9908ef0f",
+  "rows": [
+    {
+      "rank": 1,
+      "slug": "steakhouse-financial",
+      "implied_value_usd": 45099022
+    },
+    {
+      "rank": 2,
+      "slug": "gauntlet",
+      "implied_value_usd": 42884205
+    },
+    {
+      "rank": 3,
+      "slug": "veda",
+      "implied_value_usd": 38218256
+    },
+    {
+      "rank": 4,
+      "slug": "usdd",
+      "implied_value_usd": 36658911
+    },
+    {
+      "rank": 5,
+      "slug": "upshift",
+      "implied_value_usd": 33627489
+    },
+    {
+      "rank": 6,
+      "slug": "onre",
+      "implied_value_usd": 26359516
+    },
+    {
+      "rank": 7,
+      "slug": "opentrade",
+      "implied_value_usd": 24902770
+    },
+    {
+      "rank": 8,
+      "slug": "nonce-capital",
+      "implied_value_usd": 23626749
+    },
+    {
+      "rank": 9,
+      "slug": "plume-vaults",
+      "implied_value_usd": 23617975
+    },
+    {
+      "rank": 10,
+      "slug": "symbiotic",
+      "implied_value_usd": 23451285
+    },
+    {
+      "rank": 11,
+      "slug": "rockawayx",
+      "implied_value_usd": 23437714
+    },
+    {
+      "rank": 12,
+      "slug": "hyperithm",
+      "implied_value_usd": 22914119
+    },
+    {
+      "rank": 13,
+      "slug": "bittensor-dtao",
+      "implied_value_usd": 22388631
+    },
+    {
+      "rank": 14,
+      "slug": "hive-protocol",
+      "implied_value_usd": 22034122
+    },
+    {
+      "rank": 15,
+      "slug": "k3-capital",
+      "implied_value_usd": 21470889
+    },
+    {
+      "rank": 16,
+      "slug": "r25",
+      "implied_value_usd": 20942833
+    },
+    {
+      "rank": 17,
+      "slug": "lagoon",
+      "implied_value_usd": 20784348
+    },
+    {
+      "rank": 18,
+      "slug": "lightning-network",
+      "implied_value_usd": 20745902
+    },
+    {
+      "rank": 19,
+      "slug": "lofty",
+      "implied_value_usd": 19558621
+    },
+    {
+      "rank": 20,
+      "slug": "clearstar",
+      "implied_value_usd": 19472340
+    },
+    {
+      "rank": 21,
+      "slug": "curvance",
+      "implied_value_usd": 19368494
+    },
+    {
+      "rank": 22,
+      "slug": "galaxy-curation",
+      "implied_value_usd": 19195623
+    },
+    {
+      "rank": 23,
+      "slug": "saturn",
+      "implied_value_usd": 19133954
+    },
+    {
+      "rank": 24,
+      "slug": "b14g",
+      "implied_value_usd": 18574420
+    },
+    {
+      "rank": 25,
+      "slug": "tydro",
+      "implied_value_usd": 17160737
+    },
+    {
+      "rank": 26,
+      "slug": "armitage-by-wintermute",
+      "implied_value_usd": 16988404
+    },
+    {
+      "rank": 27,
+      "slug": "valos",
+      "implied_value_usd": 15979642
+    },
+    {
+      "rank": 28,
+      "slug": "ember",
+      "implied_value_usd": 15693260
+    },
+    {
+      "rank": 29,
+      "slug": "doppler-finance",
+      "implied_value_usd": 15472332
+    },
+    {
+      "rank": 30,
+      "slug": "noble",
+      "implied_value_usd": 15080656
+    },
+    {
+      "rank": 31,
+      "slug": "infinifi",
+      "implied_value_usd": 14888322
+    },
+    {
+      "rank": 32,
+      "slug": "tori-finance",
+      "implied_value_usd": 14681014
+    },
+    {
+      "rank": 33,
+      "slug": "keyrock",
+      "implied_value_usd": 14030482
+    },
+    {
+      "rank": 34,
+      "slug": "gami-labs",
+      "implied_value_usd": 13919693
+    },
+    {
+      "rank": 35,
+      "slug": "reti-pooling",
+      "implied_value_usd": 13683559
+    },
+    {
+      "rank": 36,
+      "slug": "axis",
+      "implied_value_usd": 13436861
+    },
+    {
+      "rank": 37,
+      "slug": "flux-finance",
+      "implied_value_usd": 13231553
+    },
+    {
+      "rank": 38,
+      "slug": "exponent-yield-exchange",
+      "implied_value_usd": 12517568
+    },
+    {
+      "rank": 39,
+      "slug": "yuzu-money",
+      "implied_value_usd": 12281676
+    },
+    {
+      "rank": 40,
+      "slug": "tulipa-capital",
+      "implied_value_usd": 12233695
+    },
+    {
+      "rank": 41,
+      "slug": "arrakis-modular",
+      "implied_value_usd": 12114355
+    },
+    {
+      "rank": 42,
+      "slug": "noon",
+      "implied_value_usd": 11742479
+    },
+    {
+      "rank": 43,
+      "slug": "re7-labs",
+      "implied_value_usd": 11160271
+    },
+    {
+      "rank": 44,
+      "slug": "project-0",
+      "implied_value_usd": 11151401
+    },
+    {
+      "rank": 45,
+      "slug": "current",
+      "implied_value_usd": 11070216
+    },
+    {
+      "rank": 46,
+      "slug": "firelight",
+      "implied_value_usd": 11064576
+    },
+    {
+      "rank": 47,
+      "slug": "makina",
+      "implied_value_usd": 11038198
+    },
+    {
+      "rank": 48,
+      "slug": "mezo-earn",
+      "implied_value_usd": 10884249
+    },
+    {
+      "rank": 49,
+      "slug": "aegis-yusd",
+      "implied_value_usd": 10877083
+    },
+    {
+      "rank": 50,
+      "slug": "felix-vaults",
+      "implied_value_usd": 10702176
+    },
+    {
+      "rank": 51,
+      "slug": "3f",
+      "implied_value_usd": 10523993
+    },
+    {
+      "rank": 52,
+      "slug": "project-x",
+      "implied_value_usd": 10387550
+    },
+    {
+      "rank": 53,
+      "slug": "ultrayield-curator",
+      "implied_value_usd": 10249315
+    },
+    {
+      "rank": 54,
+      "slug": "plasma-saving-vaults",
+      "implied_value_usd": 10033038
+    },
+    {
+      "rank": 55,
+      "slug": "plasma-one",
+      "implied_value_usd": 9956927
+    },
+    {
+      "rank": 56,
+      "slug": "liminal-basis",
+      "implied_value_usd": 9804829
+    },
+    {
+      "rank": 57,
+      "slug": "manta-cedefi",
+      "implied_value_usd": 9706014
+    },
+    {
+      "rank": 58,
+      "slug": "apex-omni",
+      "implied_value_usd": 9681098
+    },
+    {
+      "rank": 59,
+      "slug": "mystic-finance-lending",
+      "implied_value_usd": 9648776
+    },
+    {
+      "rank": 60,
+      "slug": "marginfi-lending",
+      "implied_value_usd": 9212773
+    },
+    {
+      "rank": 61,
+      "slug": "decibel",
+      "implied_value_usd": 9142630
+    },
+    {
+      "rank": 62,
+      "slug": "vfat.io",
+      "implied_value_usd": 9091234
+    },
+    {
+      "rank": 63,
+      "slug": "xrpl-dex",
+      "implied_value_usd": 8859833
+    },
+    {
+      "rank": 64,
+      "slug": "templar-lending",
+      "implied_value_usd": 8798760
+    },
+    {
+      "rank": 65,
+      "slug": "lulo",
+      "implied_value_usd": 8789891
+    },
+    {
+      "rank": 66,
+      "slug": "d2-finance",
+      "implied_value_usd": 8480764
+    },
+    {
+      "rank": 67,
+      "slug": "origami-finance",
+      "implied_value_usd": 8461575
+    },
+    {
+      "rank": 68,
+      "slug": "hylo-protocol",
+      "implied_value_usd": 8433734
+    },
+    {
+      "rank": 69,
+      "slug": "drakewell",
+      "implied_value_usd": 8272390
+    },
+    {
+      "rank": 70,
+      "slug": "y10k-capital",
+      "implied_value_usd": 8254483
+    },
+    {
+      "rank": 71,
+      "slug": "neutral-trade",
+      "implied_value_usd": 7995615
+    },
+    {
+      "rank": 72,
+      "slug": "zoo-finance",
+      "implied_value_usd": 7984396
+    },
+    {
+      "rank": 73,
+      "slug": "xion-finance",
+      "implied_value_usd": 7915105
+    },
+    {
+      "rank": 74,
+      "slug": "anemoy-capital",
+      "implied_value_usd": 7898859
+    },
+    {
+      "rank": 75,
+      "slug": "fira",
+      "implied_value_usd": 7792367
+    },
+    {
+      "rank": 76,
+      "slug": "gamma-research",
+      "implied_value_usd": 7630684
+    },
+    {
+      "rank": 77,
+      "slug": "gmx-solana",
+      "implied_value_usd": 7558646
+    },
+    {
+      "rank": 78,
+      "slug": "phoenix-perp",
+      "implied_value_usd": 7516300
+    },
+    {
+      "rank": 79,
+      "slug": "avant-aveth",
+      "implied_value_usd": 7455463
+    },
+    {
+      "rank": 80,
+      "slug": "waterline",
+      "implied_value_usd": 7430282
+    },
+    {
+      "rank": 81,
+      "slug": "native-credit-pool",
+      "implied_value_usd": 7415384
+    },
+    {
+      "rank": 82,
+      "slug": "risex",
+      "implied_value_usd": 7207368
+    },
+    {
+      "rank": 83,
+      "slug": "august-digital",
+      "implied_value_usd": 7093196
+    },
+    {
+      "rank": 84,
+      "slug": "katana-pre-launch",
+      "implied_value_usd": 6910816
+    },
+    {
+      "rank": 85,
+      "slug": "hakutora",
+      "implied_value_usd": 6893284
+    },
+    {
+      "rank": 86,
+      "slug": "hyperbeat-earn",
+      "implied_value_usd": 6854064
+    },
+    {
+      "rank": 87,
+      "slug": "felix-cdp",
+      "implied_value_usd": 6853065
+    },
+    {
+      "rank": 88,
+      "slug": "defindex",
+      "implied_value_usd": 6801833
+    },
+    {
+      "rank": 89,
+      "slug": "flowdesk",
+      "implied_value_usd": 6751216
+    },
+    {
+      "rank": 90,
+      "slug": "rif-on-chain",
+      "implied_value_usd": 6687839
+    },
+    {
+      "rank": 91,
+      "slug": "agni-finance",
+      "implied_value_usd": 6666178
+    },
+    {
+      "rank": 92,
+      "slug": "perena-vaults",
+      "implied_value_usd": 6604632
+    },
+    {
+      "rank": 93,
+      "slug": "nemo-trading",
+      "implied_value_usd": 6565850
+    },
+    {
+      "rank": 94,
+      "slug": "tempo-stablecoin-dex",
+      "implied_value_usd": 6500611
+    },
+    {
+      "rank": 95,
+      "slug": "bisonfi",
+      "implied_value_usd": 6478665
+    },
+    {
+      "rank": 96,
+      "slug": "agua",
+      "implied_value_usd": 6474371
+    },
+    {
+      "rank": 97,
+      "slug": "3jane-lending",
+      "implied_value_usd": 6449994
+    },
+    {
+      "rank": 98,
+      "slug": "ultrayield-vaults",
+      "implied_value_usd": 6433310
+    },
+    {
+      "rank": 99,
+      "slug": "sygnum-fiusd-liquidity-fund",
+      "implied_value_usd": 6412772
+    },
+    {
+      "rank": 100,
+      "slug": "communityv3",
+      "implied_value_usd": 6390582
+    },
+    {
+      "rank": 101,
+      "slug": "estate-protocol",
+      "implied_value_usd": 6318020
+    },
+    {
+      "rank": 102,
+      "slug": "9summits",
+      "implied_value_usd": 6223231
+    },
+    {
+      "rank": 103,
+      "slug": "rocksolid-network",
+      "implied_value_usd": 6166227
+    },
+    {
+      "rank": 104,
+      "slug": "steer-protocol",
+      "implied_value_usd": 6025969
+    },
+    {
+      "rank": 105,
+      "slug": "strata-markets",
+      "implied_value_usd": 5937859
+    },
+    {
+      "rank": 106,
+      "slug": "goose",
+      "implied_value_usd": 5908494
+    },
+    {
+      "rank": 107,
+      "slug": "growihf",
+      "implied_value_usd": 5848268
+    },
+    {
+      "rank": 108,
+      "slug": "syntropia",
+      "implied_value_usd": 5786892
+    },
+    {
+      "rank": 109,
+      "slug": "exponent-strategy-vaults",
+      "implied_value_usd": 5756002
+    },
+    {
+      "rank": 110,
+      "slug": "paimon",
+      "implied_value_usd": 5721994
+    },
+    {
+      "rank": 111,
+      "slug": "stellar-dex",
+      "implied_value_usd": 5661064
+    },
+    {
+      "rank": 112,
+      "slug": "bucket-cdp",
+      "implied_value_usd": 5620779
+    },
+    {
+      "rank": 113,
+      "slug": "t3tris-finance",
+      "implied_value_usd": 5583391
+    },
+    {
+      "rank": 114,
+      "slug": "fstswap",
+      "implied_value_usd": 5454159
+    },
+    {
+      "rank": 115,
+      "slug": "predict-fun",
+      "implied_value_usd": 5449485
+    },
+    {
+      "rank": 116,
+      "slug": "exponent-risk-tranching",
+      "implied_value_usd": 5114831
+    },
+    {
+      "rank": 117,
+      "slug": "bouncebit-prime",
+      "implied_value_usd": 5059915
+    },
+    {
+      "rank": 118,
+      "slug": "yieldfi",
+      "implied_value_usd": 4966522
+    },
+    {
+      "rank": 119,
+      "slug": "nuva",
+      "implied_value_usd": 4926463
+    },
+    {
+      "rank": 120,
+      "slug": "syntetika",
+      "implied_value_usd": 4924887
+    },
+    {
+      "rank": 121,
+      "slug": "theo-network-thbill",
+      "implied_value_usd": 4854491
+    },
+    {
+      "rank": 122,
+      "slug": "reya-perps",
+      "implied_value_usd": 4807882
+    },
+    {
+      "rank": 123,
+      "slug": "binaryx-platform",
+      "implied_value_usd": 4630862
+    },
+    {
+      "rank": 124,
+      "slug": "superearn",
+      "implied_value_usd": 4541590
+    },
+    {
+      "rank": 125,
+      "slug": "snuggle",
+      "implied_value_usd": 4529840
+    },
+    {
+      "rank": 126,
+      "slug": "kava-mint",
+      "implied_value_usd": 4376966
+    },
+    {
+      "rank": 127,
+      "slug": "strato-cdp",
+      "implied_value_usd": 4367180
+    },
+    {
+      "rank": 128,
+      "slug": "bima-cdp",
+      "implied_value_usd": 4325622
+    },
+    {
+      "rank": 129,
+      "slug": "manifest-trade",
+      "implied_value_usd": 4305786
+    },
+    {
+      "rank": 130,
+      "slug": "tau-labs",
+      "implied_value_usd": 4265961
+    },
+    {
+      "rank": 131,
+      "slug": "tessera-v",
+      "implied_value_usd": 4249220
+    },
+    {
+      "rank": 132,
+      "slug": "vesu",
+      "implied_value_usd": 4094405
+    },
+    {
+      "rank": 133,
+      "slug": "set-protocol",
+      "implied_value_usd": 4087248
+    },
+    {
+      "rank": 134,
+      "slug": "metalx-swap",
+      "implied_value_usd": 4054145
+    },
+    {
+      "rank": 135,
+      "slug": "bend",
+      "implied_value_usd": 4013549
+    },
+    {
+      "rank": 136,
+      "slug": "vena-finance",
+      "implied_value_usd": 4005698
+    },
+    {
+      "rank": 137,
+      "slug": "byreal",
+      "implied_value_usd": 3995427
+    },
+    {
+      "rank": 138,
+      "slug": "sharpbyte-capital",
+      "implied_value_usd": 3928968
+    },
+    {
+      "rank": 139,
+      "slug": "abstract",
+      "implied_value_usd": 3760765
+    },
+    {
+      "rank": 140,
+      "slug": "antarctic",
+      "implied_value_usd": 3756586
+    },
+    {
+      "rank": 141,
+      "slug": "katana-dex",
+      "implied_value_usd": 3714001
+    },
+    {
+      "rank": 142,
+      "slug": "mev-capital",
+      "implied_value_usd": 3664212
+    },
+    {
+      "rank": 143,
+      "slug": "syncswap",
+      "implied_value_usd": 3632233
+    },
+    {
+      "rank": 144,
+      "slug": "shift-defi",
+      "implied_value_usd": 3581112
+    },
+    {
+      "rank": 145,
+      "slug": "block-analitica",
+      "implied_value_usd": 3491038
+    },
+    {
+      "rank": 146,
+      "slug": "fluxion-network",
+      "implied_value_usd": 3431477
+    },
+    {
+      "rank": 147,
+      "slug": "icarus-cl",
+      "implied_value_usd": 3408972
+    },
+    {
+      "rank": 148,
+      "slug": "defa-by-invoicemate",
+      "implied_value_usd": 3355997
+    },
+    {
+      "rank": 149,
+      "slug": "bulk",
+      "implied_value_usd": 3339093
+    },
+    {
+      "rank": 150,
+      "slug": "pangolins",
+      "implied_value_usd": 3336600
+    },
+    {
+      "rank": 151,
+      "slug": "stellar-amm",
+      "implied_value_usd": 3279523
+    },
+    {
+      "rank": 152,
+      "slug": "stablehodl",
+      "implied_value_usd": 3226918
+    },
+    {
+      "rank": 153,
+      "slug": "turboflow-perps",
+      "implied_value_usd": 3222909
+    },
+    {
+      "rank": 154,
+      "slug": "vault-street",
+      "implied_value_usd": 3086064
+    },
+    {
+      "rank": 155,
+      "slug": "boros",
+      "implied_value_usd": 3081127
+    },
+    {
+      "rank": 156,
+      "slug": "granite",
+      "implied_value_usd": 3026684
+    },
+    {
+      "rank": 157,
+      "slug": "anthias-labs",
+      "implied_value_usd": 3024083
+    },
+    {
+      "rank": 158,
+      "slug": "hertzflow",
+      "implied_value_usd": 2997258
+    },
+    {
+      "rank": 159,
+      "slug": "aftermath-aflp",
+      "implied_value_usd": 2969584
+    },
+    {
+      "rank": 160,
+      "slug": "btcfi-cdp",
+      "implied_value_usd": 2957676
+    },
+    {
+      "rank": 161,
+      "slug": "alphagrowth",
+      "implied_value_usd": 2654319
+    },
+    {
+      "rank": 162,
+      "slug": "mezzanine",
+      "implied_value_usd": 2642888
+    },
+    {
+      "rank": 163,
+      "slug": "loopscale-curation",
+      "implied_value_usd": 2638917
+    },
+    {
+      "rank": 164,
+      "slug": "temple",
+      "implied_value_usd": 2637363
+    },
+    {
+      "rank": 165,
+      "slug": "flying-tulip-ftusd",
+      "implied_value_usd": 2625309
+    },
+    {
+      "rank": 166,
+      "slug": "swan-dao",
+      "implied_value_usd": 2577587
+    },
+    {
+      "rank": 167,
+      "slug": "monolith-market",
+      "implied_value_usd": 2505801
+    },
+    {
+      "rank": 168,
+      "slug": "damm-capital",
+      "implied_value_usd": 2302578
+    },
+    {
+      "rank": 169,
+      "slug": "goonfi",
+      "implied_value_usd": 2272993
+    },
+    {
+      "rank": 170,
+      "slug": "nucleus",
+      "implied_value_usd": 2234097
+    },
+    {
+      "rank": 171,
+      "slug": "monarq",
+      "implied_value_usd": 1943129
+    }
+  ]
+}

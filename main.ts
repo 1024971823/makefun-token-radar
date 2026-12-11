@@ -1,5 +1,6 @@
-// Token Radar v1.3 build entry. Node 22 standard library only; deterministic snapshot -> artifacts.
+// Token Radar v2 build entry. Standard library only; deterministic sealed snapshot -> artifacts.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { boardIssue, buildRadar, calibrateModel, dataScript, MODEL_VERSION, parseSnapshot } from './lib/model.ts';
@@ -20,12 +21,17 @@ const {board,radar}=buildRadar(snapshot,model,calibration);
 const issue=boardIssue(board,snapshot);
 if(issue){process.stderr.write(`token radar: ${issue}\n`);process.exit(1);}
 mkdirSync(out,{recursive:true});
-writeFileSync(join(out,'board.json'),`${JSON.stringify({rows:board})}\n`);
+const boardBytes=`${JSON.stringify({rows:board})}\n`;
+writeFileSync(join(out,'board.json'),boardBytes);
+radar.integrity.board_sha256=createHash('sha256').update(boardBytes).digest('hex');
 writeFileSync(join(out,'data.js'),dataScript(radar));
 function copyDir(from:string,to:string):string[]{mkdirSync(to,{recursive:true});const copied:string[]=[];for(const name of readdirSync(from).sort()){if(name.startsWith('.'))continue;const src=join(from,name);if(statSync(src).isFile()){if(!NAME.test(name))throw new Error(`invalid artifact name ${name}`);copyFileSync(src,join(to,name));copied.push(name);}}return copied;}
 copyDir(join(here,'dashboard'),join(out,'dashboard'));
-// Include calibration evidence in the source dossier; the complete board stays in data.js.
-writeFileSync(join(out,'dashboard','model-audit.js'),`window.RADAR_AUDIT=${JSON.stringify({model_version:MODEL_VERSION,as_of:snapshot.as_of,model,calibration,rank1:board[0]})};\n`);
+// Compact, source-visible evidence for the dossier. Full inputs remain in data.js.
+const audit={model_version:MODEL_VERSION,as_of:snapshot.as_of,model,calibration:{kind:calibration.kind,sample_size:calibration.sample_size,value:calibration.value,odds:{...calibration.odds,records:undefined},rules:calibration.rules,terms_kept:calibration.terms_kept,terms_tested:calibration.terms_tested,placebo_rejected:calibration.placebo_rejected},rank1:{...board[0],farm_steps:undefined,plan:{...board[0].plan,transaction_budget:undefined}},integrity:radar.integrity,ledger:{total:radar.ledger.total,ranked:radar.ledger.ranked,live:radar.ledger.live,excluded:radar.ledger.excluded},farm_now:radar.farm_now};
+writeFileSync(join(out,'dashboard','model-audit.js'),`window.RADAR_AUDIT=${JSON.stringify(audit)};\n`);
+const dashboardBytes=readdirSync(join(out,'dashboard')).reduce((n,f)=>n+statSync(join(out,'dashboard',f)).size,0);
+if(dashboardBytes>=64000)throw new Error(`dashboard source ${dashboardBytes} bytes must be <64000`);
 const screenshots=copyDir(join(here,'screenshots'),join(out,'screenshots'));
 if(screenshots.length<3)throw new Error(`screenshots/ needs 3 images; found ${screenshots.length}`);
 writeFileSync(join(out,'dossier.json'),buildDossier(out,{text_max_bytes:TEXT_MAX_BYTES,screenshots:SCREENSHOT_CAPS,dashboard:{max_files:400,max_bytes:4_194_304}}));

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "comparison": "preserved legacy-v13.ts recomputes every rank, slug and integer value in prior baseline-v13.json",
+  "rows": 171,
+  "rank1": {
+    "rank": 1,
+    "slug": "steakhouse-financial",
+    "implied_value_usd": 45099022
+  },
+  "source_sha256": "143a3cfb95b38b62bc8898f9457254225e3db4d52914ffb32ebb0fb8427504a7"
+}

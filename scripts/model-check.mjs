@@ -1,83 +1,57 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import vm from 'node:vm';
-import {auditMintPlans,mintPlanEvidence} from './plan-audit.mjs';
-import {ageDays,buildBoard,calibrateModel,isRankable,MODEL,MODEL_VERSION,momentum,parseSnapshot,scoreProtocol,seasonedTvl,tvlShape} from '../lib/model.ts';
-const snapshot=parseSnapshot(readFileSync(process.argv[2]||'/home/hatch/workspace/makefun/kit/token-radar-01-kit/input/snapshot.json','utf8'));
-const {model,calibration}=calibrateModel(snapshot),board=buildBoard(snapshot,model),index=new Map(snapshot.protocols.map(p=>[p.slug,p]));
-assert.deepEqual(JSON.parse(readFileSync('out/board.json','utf8')).rows,board,'out/board.json is stale; run the build');
-assert.equal(calibration.kind,'peer-median');assert(calibration.sample_size>=8);
-assert.equal(new Set(calibration.peers.map(p=>p.gecko_id)).size,calibration.sample_size,'calibration double-counts a token');
-const residual=p=>p.mcap_usd/(tvlShape(seasonedTvl(p),model)*momentum(p.change_7d,model));
-const sorted=calibration.peers.map(residual).sort((a,b)=>a-b),mid=(sorted.length-1)/2;
-assert.equal(model.tvl_anchor,(sorted[Math.floor(mid)]+sorted[Math.ceil(mid)])/2);
-assert.deepEqual(calibrateModel({...snapshot,protocols:snapshot.protocols.slice().reverse()}),{model,calibration},'calibration depends on input order');
-assert.deepEqual(buildBoard({...snapshot,protocols:snapshot.protocols.slice().reverse()},model),board,'board depends on input order');
-const shared=calibration.peers[0],original=index.get(shared.slug),duplicate={...original,slug:'duplicate-peer-for-test',name:'Duplicate peer',tvl_usd:original.tvl_usd/2,mcap_usd:original.mcap_usd*1000};
-assert.equal(calibrateModel({...snapshot,protocols:[...snapshot.protocols,duplicate]}).model.tvl_anchor,model.tvl_anchor,'shared token counted twice');
-const outlier=calibration.peers.reduce((a,b)=>residual(a)>residual(b)?a:b);
-assert.equal(calibrateModel({...snapshot,protocols:snapshot.protocols.map(p=>p.slug===outlier.slug?{...p,mcap_usd:p.mcap_usd*1e6}:p)}).model.tvl_anchor,model.tvl_anchor,'one already-extreme multiple moved the median');
-for(const row of board){const p=index.get(row.slug),score=scoreProtocol(p,snapshot.as_of,model);assert.equal(row.implied_value_usd,score.implied);assert(isRankable(p,snapshot.watchlist.includes(p.slug)));assert(row.model.growth_score>=.8026&&row.model.growth_score<=1.1974);assert(row.plan.spend_cap_usd===row.plan.gas_cap_usd+row.plan.product_fee_cap_usd);if(!row.plan.transaction_budget)assert(row.plan.active_minutes===70+5*Math.ceil(row.plan.hold_days/7));for(const step of row.farm_steps){assert(step.includes(' Cost: ')&&step.includes('. Time: '));assert(step.length>=20&&step.length<=600);}}
-const mintRows=board.filter(r=>r.plan.workflow==='Collateralized mint'),planAudit=auditMintPlans(board);
-assert(mintRows.length>0);assert.equal(planAudit.fully_budgeted_plans,mintRows.length);assert.equal(planAudit.gas_allowance_shortfall_usd,0);
-for(const row of mintRows){
-  const e=mintPlanEvidence(row),ledger=row.plan.transaction_budget;
-  assert(ledger,`${row.slug}: no inspectable action budget`);assert.equal(ledger.gas_action_cap_usd,e.unit);
-  assert.equal(ledger.stages.length,4);assert.deepEqual(ledger.stages.map(s=>s.actions.length),e.counts);
-  assert.deepEqual(ledger.stages.map(s=>s.active_minutes),e.minutes.slice(1));
-  assert(ledger.stages.every(s=>s.actions.every(a=>typeof a==='string'&&a.length>10)));
-  assert.equal(row.plan.setup_actions,e.counts[1]);assert.equal(row.plan.exit_actions,e.counts[3]);
-  assert(row.farm_steps[0].includes('research-only'));assert(row.farm_steps[2].includes('reserve all minted tokens for repayment'));
-  assert(row.farm_steps[3].includes('25% of debt'));assert(row.farm_steps[3].includes("protocol's stricter limit"));
-  // A regression to the old single funding call, two-action setup, one-action
-  // probe and three-action exit must fail despite internally consistent totals.
-  const legacy=structuredClone(row),unit=e.unit;
-  legacy.plan.gas_cap_usd=7*unit;legacy.plan.spend_cap_usd=7*unit+legacy.plan.product_fee_cap_usd;
-  legacy.farm_steps[1]=legacy.farm_steps[1].replace(/funding gas up to \$\d+ for \d+ funding actions/,`funding gas up to $${unit} for 1 funding actions`);
-  legacy.farm_steps[2]=legacy.farm_steps[2].replace(/gas up to \$\d+ for \d+ setup actions/,`gas up to $${2*unit} for 2 setup actions`);
-  legacy.farm_steps[3]=legacy.farm_steps[3].replace(/gas up to \$\d+ for \d+ probe actions/,`gas up to $${unit} for 1 probe actions`);
-  legacy.farm_steps[5]=legacy.farm_steps[5].replace(/gas up to \$\d+ for \d+ exit\/revoke actions/,`gas up to $${3*unit} for 3 exit/revoke actions`);
-  const regressed=mintPlanEvidence(legacy);assert(regressed.consistent);assert(!regressed.covered);assert.equal(regressed.shortfall,6*unit);
-}
-console.log(`PASS farm realism: ${planAudit.fully_budgeted_plans}/${mintRows.length} mint plans cover the debt lifecycle; stage text, gas, time and action ledgers reconcile; legacy underbudget is rejected`);
-const p=index.get(board[0].slug),score=scoreProtocol(p,snapshot.as_of,model);
-assert.equal(scoreProtocol({...p,name:'Unrelated identity',slug:'unrelated',category:'Lending',chains:['Only one']},snapshot.as_of,model).implied,score.implied,'identity, category or chain count changed valuation');
-assert(!isRankable({...p,category:'CEX'},true));assert(!isRankable({...p,name:'Wrapped Example'},true));assert(!isRankable({...p,symbol:'LIVE'}));assert(!isRankable({...p,gecko_id:'recorded-token'}));assert(!isRankable({...p,mcap_usd:1}));
-assert.equal(momentum(null),1);assert.equal(momentum(1e100),momentum(50));assert.equal(momentum(-1e100),momentum(-50));
-assert.equal(ageDays(snapshot.as_of,'2099-01-01'),0);assert.equal(scoreProtocol({...p,listed_at:null},snapshot.as_of,model).ageScore,1);
-assert(scoreProtocol({...p,listed_at:snapshot.as_of},snapshot.as_of,model).implied<score.implied);
-assert(scoreProtocol({...p,tvl_usd:p.tvl_usd*2},snapshot.as_of,model).implied>score.implied);
-assert.equal(seasonedTvl({...p,change_7d:-50}),p.tvl_usd);assert.equal(seasonedTvl({...p,change_7d:300}),p.tvl_usd/2);
-assert.equal(calibrateModel({...snapshot,protocols:[]}).calibration.kind,'fallback');assert.equal(calibrateModel({...snapshot,protocols:[]}).model.tvl_anchor,MODEL.tvl_anchor);
-console.log(`PASS model: ${board.length} recomputed rows, ${calibration.sample_size} deduplicated peers, outlier resistance, exclusions, missing data, budgets, stable ordering`);
-// Exercise the actual frontend arithmetic and route templates in a DOM-free harness.
-// This verifies logic; it is deliberately not screenshot or browser-render evidence.
-let markup='';const handlers={};
-const app={get innerHTML(){return markup;},set innerHTML(s){markup=s;},querySelectorAll(){return [];}};
-const location={hash:'#/board'},window={addEventListener(event,fn){handlers[event]=fn;}};
-const context=vm.createContext({window,document:{getElementById(id){return id==='app'?app:null;},querySelectorAll(){return[];}},location,history:{replaceState(){}},scrollTo(){},URLSearchParams,Intl});
-vm.runInContext(readFileSync('out/data.js','utf8'),context);vm.runInContext(readFileSync('out/dashboard/model-audit.js','utf8'),context);
-const source=readFileSync('dashboard/app.js','utf8');
-vm.runInContext(source.replace('\n})();','\nwindow.TEST={impliedOf,peerAnchor,distribution,valueParts,state,filtered,sorted,render,matches,peerMatch};\n})();'),context);
-const ui=window.TEST;assert(ui,'frontend test instrumentation not installed');assert.equal(ui.matches,board.length);assert(ui.peerMatch);assert.equal(window.RADAR.model_version,MODEL_VERSION);
-const dist=ui.distribution;
-assert.equal(dist.peers.length,calibration.sample_size);assert.equal(dist.bins.reduce((n,b)=>n+b.count,0),calibration.sample_size,'histogram lost a peer');
-const edges=[0,1e6,3e6,1e7,3e7,1e8,3e8,Infinity];
-for(let i=0;i<dist.bins.length;i++)assert.equal(dist.bins[i].count,sorted.filter(x=>x>=edges[i]&&x<edges[i+1]).length,'peer in wrong residual bin');
-assert.equal(dist.q1,calibration.anchor_q1_usd);assert.equal(dist.q3,calibration.anchor_q3_usd);
-assert.equal(dist.minimum,sorted[0]);assert.equal(dist.maximum,sorted.at(-1));
-const omitted=calibration.peers.map(p=>calibrateModel({...snapshot,protocols:snapshot.protocols.filter(x=>x.slug!==p.slug)}).model.tvl_anchor);
-assert.equal(dist.leaveMin,Math.min(...omitted));assert.equal(dist.leaveMax,Math.max(...omitted));
-for(let i=1;i<dist.peers.length;i++)assert(dist.peers[i-1].residual<=dist.peers[i].residual);
-for(const row of board)assert.equal(ui.impliedOf(row),row.implied_value_usd,`${row.slug}: frontend arithmetic mismatch`);
-assert(markup.includes(`${board.length} protocols`));
-Object.assign(ui.state,{view:'board',category:'Risk Curators',chain:'Base',scope:'watchlist'});const expected=board.filter(r=>r.category==='Risk Curators'&&r.chains.includes('Base')&&snapshot.watchlist.includes(r.slug));assert.equal(ui.filtered().length,expected.length);ui.render();for(const r of expected)assert(markup.includes(`data-detail="${r.slug}"`));assert(markup.includes(`${expected.length} / ${board.length} match`));
-Object.assign(ui.state,{category:'all',chain:'all',scope:'all',q:'zzzz-no-such-protocol'});ui.render();assert(markup.includes('No matching protocols'));
-Object.assign(ui.state,{q:'',sort:'tvl',dir:1});const ordered=ui.sorted(ui.filtered());for(let i=1;i<ordered.length;i++)assert(ordered[i].tvl_usd>=ordered[i-1].tvl_usd);
-for(const row of board){Object.assign(ui.state,{view:'detail',slug:row.slug});ui.render();assert(markup.includes(usd(row.implied_value_usd)));assert(markup.includes('✓ Recomputed'));assert.equal((markup.match(/<li>/g)||[]).length,6);assert(!/undefined|NaN|Value mismatch/.test(markup));if(row.plan.transaction_budget){assert(markup.includes('Gas action budget · 13 calls'));assert(markup.includes('research-only: $0 spend / 15 min'));for(const stage of row.plan.transaction_budget.stages){assert(markup.includes(stage.stage+' · up to '+stage.actions.length+' calls'));for(const action of stage.actions)assert(markup.includes(action));}}else assert(!markup.includes('class="transactionbudget"'));}
-Object.assign(ui.state,{view:'model'});ui.render();assert(markup.includes(board.length+' / '+board.length));assert(markup.includes('Matches to &lt;')||markup.includes('Matches to <'));assert(!/undefined|NaN|Mismatch/.test(markup));
-assert(markup.includes('Peer dispersion & influence'));assert.equal((markup.match(/class="peerbin"/g)||[]).length,7);assert(markup.includes((calibration.anchor_q3_usd/calibration.anchor_q1_usd).toFixed(2)+'× range'));
-for(const p of calibration.peers)assert(markup.includes(p.slug),'peer omitted from residual inspection');
-Object.assign(ui.state,{view:'live',category:'all',chain:'all',scope:'all',q:'',sort:'mcap'});ui.render();assert(markup.includes('Recorded token market caps'));assert(!markup.includes('data-detail='));
-console.log(`PASS frontend logic: every value and detail template, peer median, all histogram bins and influence bounds, combined filters, sorting, empty and trading-token views (no Chromium render claimed)`);
-function usd(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);}
+import {hash,percentile,listedAge,tokenRecorded,exclusion,observations,refit,predict,select,resamples} from './independent-fit.mjs';
+const raw=JSON.parse(readFileSync(process.argv[2]||'/home/hatch/workspace/makefun/kit/token-radar-01-kit/input/snapshot.json','utf8')),context={window:{}};
+vm.runInNewContext(readFileSync('out/data.js','utf8'),context);
+const D=JSON.parse(JSON.stringify(context.window.RADAR)),C=D.calibration,board=JSON.parse(readFileSync('out/board.json','utf8')).rows;
+function close(a,b,label='',tolerance=2e-7){assert(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tolerance*Math.max(1,Math.abs(a),Math.abs(b)),`${label}: ${a} != ${b}`);}
+function equivalent(a,b,label=''){if(typeof a==='number'&&typeof b==='number')return close(a,b,label);if(a&&typeof a==='object'){assert(b&&typeof b==='object',label);assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort(),label+' keys');for(const k of Object.keys(a))equivalent(a[k],b[k],label+'.'+k);}else assert.equal(a,b,label);}
+assert.deepEqual(D.rows,board,'dashboard data and board.json differ');
+const data=observations(raw),v=select(data.value,'value',raw.as_of),o=select(data.odds,'odds',raw.as_of);
+assert.deepEqual(data.value.map(p=>p.slug),C.peers.map(p=>p.slug),'priced cohort');
+assert.deepEqual(data.odds.map(p=>p.slug),C.odds.records.map(p=>p.slug),'token-status cohort');
+for(const [kind,a] of [['value',v],['odds',o]]){equivalent(a.stages,C[kind].stages,kind+' stages');equivalent(a.holdout,C[kind].holdout,kind+' holdout');equivalent(a.full,D.model[kind],kind+' full fit');assert.deepEqual({train:a.train.length,validation:a.validation.length,test:a.test.length},C[kind].split);assert.deepEqual(C[kind].stages.map(s=>s.kept),a.stages.map(s=>s.kept));assert(!a.terms.includes('placebo'),'placebo retained');const keys=Object.fromEntries(['train','validation','test'].map(k=>[k,new Set(a[k].map(p=>p.gecko_id||p.slug))]));for(const key of keys.train)assert(!keys.validation.has(key)&&!keys.test.has(key),'group leakage');for(const key of keys.validation)assert(!keys.test.has(key),'group leakage');}
+const residuals=v.validation.map(p=>Math.log10(p.mcap_usd/predict(p,v.fit))),bands=[.1,.25,.75,.9].map(q=>percentile(residuals,q)),errors=v.test.map(p=>Math.log10(p.mcap_usd/predict(p,v.fit))),coverage={p25_p75:errors.filter(e=>e>=bands[1]&&e<=bands[2]).length/errors.length,p10_p90:errors.filter(e=>e>=bands[0]&&e<=bands[3]).length/errors.length,n:errors.length};
+equivalent(bands,D.model.residual_quantiles,'residual bands');equivalent(coverage,C.value.coverage,'final-test coverage');
+// Original v1.3 equation, recreated without importing legacy or production code.
+const shape=p=>(Math.log1p(p.tvl_usd/Math.sqrt(1+Math.max(0,p.change_7d??0)/100)/5e6)/Math.log(11))**1.3*(1+.2*Math.tanh(Math.max(-50,Math.min(50,p.change_7d??0))/20)),maturity=p=>p.age_days===null?1:.85+.3*(1-Math.exp(-p.age_days/540)),anchor=percentile(v.train.map(p=>p.mcap_usd/shape(p)),.5),legacyErrors=v.test.map(p=>Math.log10(p.mcap_usd/(anchor*shape(p)*maturity(p)))),legacy={n:v.test.length,rmse_log10:Math.sqrt(legacyErrors.reduce((n,e)=>n+e*e,0)/legacyErrors.length),median_factor:10**percentile(legacyErrors.map(Math.abs),.5)};
+equivalent(legacy,C.value.baseline_v13,'same-test v1.3');equivalent(o.stages[0].test,C.odds.baseline,'base-rate comparator');
+assert(v.holdout.rmse_log10<legacy.rmse_log10,'new value model has no final-test RMSE gain');assert(o.holdout.brier<o.stages[0].test.brier&&o.holdout.auc>.5,'no proxy improvement over base rate');
+for(const p of C.peers){const source=data.value.find(x=>x.slug===p.slug),fit=p.fold==='train'?refit(v.train.filter(x=>x.slug!==p.slug),v.terms,'value',raw.as_of):v.fit;close(p.heldout_prediction_usd,predict(source,fit),p.slug+' held-out prediction');assert.equal(p.prediction_kind,p.fold==='train'?'leave-one-out':'train-only holdout');close(p.prediction_usd,predict(source,v.full),p.slug+' full-data prediction');close(p.miss_factor,Math.max(p.mcap_usd/p.heldout_prediction_usd,p.heldout_prediction_usd/p.mcap_usd),p.slug+' miss');}
+for(const p of C.odds.records){assert.equal(p.label,Number(tokenRecorded(p)));assert.equal(p.fold,data.odds.find(x=>x.slug===p.slug).fold);close(p.prediction,predict(p,p.fold==='train'?o.full:o.fit),p.slug+' token proxy');}
+const watch=new Set(raw.watchlist),eligible=raw.protocols.filter(p=>!tokenRecorded(p)&&!exclusion(p,watch.has(p.slug))),expected=eligible.map(p=>{const launch=predict(p,v.full),odds=predict(p,o.full);return {slug:p.slug,value:Math.max(1,Math.round(launch*odds)),launch,odds};}).sort((a,b)=>b.value-a.value||(a.slug<b.slug?-1:1));
+assert.equal(eligible.length,board.length);assert.deepEqual(expected.map(p=>p.slug),board.map(p=>p.slug));
+for(let i=0;i<board.length;i++){const r=board[i],e=expected[i];assert.equal(r.rank,i+1);assert.equal(r.implied_value_usd,e.value,r.slug+' independent value');assert.equal(r.launch_value_usd,Math.round(e.launch));close(r.token_odds,e.odds);assert.deepEqual(r.value_interval_usd,[1,2].map(j=>Math.max(1,Math.round(e.launch*e.odds*10**bands[j]))));assert.equal(r.age_days,listedAge(r,raw.as_of));}
+const ranks=new Map(eligible.map(p=>[p.slug,[]]));
+for(const fit of resamples(data,raw.as_of,v.terms,o.terms)){const order=eligible.map(p=>({slug:p.slug,value:predict(p,fit.value)*predict(p,fit.odds)})).sort((a,b)=>b.value-a.value||(a.slug<b.slug?-1:1));order.forEach((p,i)=>ranks.get(p.slug).push(i+1));}
+for(const r of board)assert.deepEqual(r.rank_range,[Math.max(1,Math.floor(percentile(ranks.get(r.slug),.1))),Math.min(board.length,Math.ceil(percentile(ranks.get(r.slug),.9)))],r.slug+' 128-refit rank interval');
+console.log(`PASS independent fit: Cholesky IRLS, all stages, splits, coefficients, ${C.peers.length} peer predictions, Brier, rank-sum AUC, RMSE, v1.3 and both rejected placebos`);
+console.log(`PASS independent board: ${board.length} values, bands and all 128 bootstrap rank ranges`);
+// Test caps and labels cannot select or alter train fits.
+for(const [kind,rows,base] of [['value',data.value,v],['odds',data.odds,o]]){const altered=rows.map(p=>p.fold==='test'?{...p,mcap_usd:p.mcap_usd*1000,label:1-p.label}:p),result=select(altered,kind,raw.as_of);assert.deepEqual(result.terms,base.terms);equivalent(result.fit,base.fit,'final-test isolation');}
+assert.deepEqual(observations({...raw,protocols:[...raw.protocols].reverse()}),data,'cohorts depend on source order');
+const seed=data.value[0],dup={...seed,slug:'zz-audit-duplicate',tvl_usd:seed.tvl_usd/2,mcap_usd:seed.mcap_usd*100};
+assert.deepEqual(observations({...raw,protocols:[...raw.protocols,dup]}).value,data.value,'smaller token duplicate counted twice');
+const totals={ranked:0,live:0,excluded:0};for(const p of raw.protocols){const status=board.some(r=>r.slug===p.slug)?'ranked':tokenRecorded(p)?'live':'excluded';totals[status]++;const entry=D.ledger.rows.find(x=>x.slug===p.slug);assert(entry&&entry.status===status,p.slug+' ledger status');}
+assert.equal(new Set(D.ledger.rows.map(p=>p.slug)).size,raw.protocols.length);for(const [k,n] of Object.entries(totals))assert.equal(D.ledger[k],n);assert.equal(Object.values(totals).reduce((a,b)=>a+b,0),raw.protocols.length);
+const sum=board.reduce((n,r)=>n+r.implied_value_usd,0),checksum=hash(board.map(r=>`${r.rank}|${r.slug}|${r.implied_value_usd}`).join('\n')).toString(16).padStart(8,'0');
+assert.equal(D.integrity.sum_usd,sum);assert.equal(D.integrity.checksum,checksum);assert.equal(D.integrity.board_sha256,createHash('sha256').update(readFileSync('out/board.json')).digest('hex'));
+assert.equal(D.integrity.watchlist_covered,raw.watchlist.filter(s=>board.some(r=>r.slug===s)).length);
+for(const r of board){const p=r.plan,s=p.steps,fee=r.chains[0]==='Ethereum'?4:r.chains[0]==='Bitcoin'?2:1,mint=p.workflow==='Collateralized mint';assert.equal(s.length,8);assert.equal(p.gas_action_cap_usd,fee);assert.equal(p.transaction_count,s.reduce((n,x)=>n+x.transactions,0));assert.equal(p.gas_cap_usd,p.transaction_count*fee);assert.equal(p.spend_cap_usd,s.reduce((n,x)=>n+x.cost_usd,0));assert.equal(p.active_minutes,s.reduce((n,x)=>n+x.active_minutes,0));assert.equal(p.transaction_count,mint?13:p.workflow==='Liquidity test'?10:['Stake and exit test','Bounded trading test'].includes(p.workflow)?9:8);assert.deepEqual(p.transaction_budget.stages.map(x=>x.transactions),s.filter(x=>x.transactions).map(x=>x.transactions));for(let i=0;i<s.length;i++){const step=s[i];assert(r.farm_steps[i].startsWith(step.when+': '+step.text+' Cost: $'+step.cost_usd));assert(r.farm_steps[i].includes('Time: '+step.active_minutes+' active min. Transactions: up to '+step.transactions+'.'));}if(mint){assert.deepEqual([s[1],s[2],s[3],s[6]].map(x=>x.transactions),[2,3,3,5]);assert(s[2].text.includes('reserve all minted tokens for repayment'));assert(s[3].text.includes('25% of debt'));}}
+console.log(`PASS isolation, duplicate-token grouping, ${raw.protocols.length}-record ledger, checksums and eight-step fee/time/transaction ledgers`);
+// Real frontend functions; this harness makes no browser or screenshot claim.
+let html='';const app={set innerHTML(s){html=s;},get innerHTML(){return html;},querySelectorAll(){return [];},querySelector(){return null;}},window={addEventListener(){}},sandbox=vm.createContext({window,document:{getElementById:id=>id==='app'?app:{innerHTML:''}},location:{hash:'#/board'},history:{replaceState(){}},URLSearchParams,Intl,Set,TextEncoder,setTimeout,fetch:async()=>({ok:true,text:async()=>readFileSync('out/board.json','utf8')})});
+for(const path of ['out/data.js','out/dashboard/model-audit.js','dashboard/detail.js','dashboard/app.js'])vm.runInContext(readFileSync(path,'utf8'),sandbox);
+const ui=window.RADAR_UI;assert(ui,'frontend initialization failed');for(const r of board){assert.equal(Math.max(1,Math.round(ui.fitPredict(r,D.model.value)*ui.fitPredict(r,D.model.odds))),r.implied_value_usd);Object.assign(ui.state,{view:'detail',slug:r.slug});ui.render();assert(html.includes(r.name.replaceAll('&','&amp;')));assert(!/undefined|NaN|Infinity/.test(html),r.slug+' invalid detail');assert.equal((html.match(/<td>After exit<\/td>/g)||[]).length,1);assert(html.includes('up to '+r.plan.transaction_count+' transactions'));}
+function econ(r,cap,share,days){const drop=r.implied_value_usd*share*cap/(r.tvl_usd+cap),net=drop-r.plan.spend_cap_usd,hours=(r.plan.active_minutes-5*Math.ceil(r.plan.hold_days/7)+5*Math.ceil(days/7))/60,carry=cap*.04*days/365;return {drop,net,hours,carry,perHour:net/hours,verdict:r.plan.access_gated||!r.plan.economic_applicable?'Skip':net>carry&&net/hours>25?'Farm now':net>0?'Marginal':'Skip'};}
+assert.deepEqual(D.model.farm,{capital_usd:10000,drop_share:.075,horizon_days:84,tbill_rate:.04,hourly_hurdle:25});
+let farmNow=0;for(const r of board)for(const [cap,share,days] of [[10000,.075,84],[1000,.03,28],[30000,.15,168]]){const e=econ(r,cap,share,days),f=ui.economics(r,cap,share,days);for(const k of Object.keys(e))typeof e[k]==='number'?close(e[k],f[k],r.slug+' economics '+k):assert.equal(e[k],f[k]);if(cap===10000&&e.verdict==='Farm now')farmNow++;}assert.equal(farmNow,D.farm_now);
+Object.assign(ui.state,{view:'board',slug:'',category:'Risk Curators',chain:'Base',scope:'watchlist',q:'',verdict:'all'});assert.deepEqual(Array.from(ui.filtered(),r=>r.slug),board.filter(r=>r.category==='Risk Curators'&&r.chains.includes('Base')&&watch.has(r.slug)).map(r=>r.slug));
+Object.assign(ui.state,{category:'all',chain:'all',scope:'all',q:'zz-no-such-protocol'});ui.render();assert(html.includes('No matching protocols'));
+Object.assign(ui.state,{q:'',sort:'net',dir:-1,verdict:'Farm now'});const ordered=Array.from(ui.sorted(ui.filtered()));for(let i=1;i<ordered.length;i++)assert(ui.economics(ordered[i-1]).perHour>=ui.economics(ordered[i]).perHour);assert(ordered.every(r=>board[r.rank-1].slug===r.slug),'sorting rewrote ranks');
+for(const view of ['ledger','live','model']){Object.assign(ui.state,{view,q:'',verdict:'all'});ui.render();assert(!/undefined|NaN/.test(html),view+' invalid markup');}
+console.log(`PASS frontend arithmetic, all ${board.length} detail templates, scenario economics, combined filters, global ranks, sorting and views`);
+const report={kind:'independent-cholesky-audit',value:{holdout:v.holdout,baseline_v13:legacy,coverage,stages:v.stages},odds:{holdout:o.holdout,baseline:o.stages[0].test,stages:o.stages},rows:board.length,rank1:{slug:board[0].slug,implied_value_usd:board[0].implied_value_usd},farm_now:farmNow,ledger:totals,checksum,sum_usd:sum,bootstrap_replicates:128};
+writeFileSync('evidence/round9/independent-check.json',JSON.stringify(report,null,2)+'\n');

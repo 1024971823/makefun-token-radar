@@ -1,0 +1,27 @@
+// Assumed budgets, not live fee quotes. Snapshot categories do not prove an available product.
+import { workflowFor } from './legacy-v13.ts';
+import type { SnapshotProtocol } from './legacy-v13.ts';
+export const FARM={capital_usd:10000,drop_share:.075,horizon_days:84,tbill_rate:.04,hourly_hurdle:25};
+export function planFor(p:SnapshotProtocol){
+  const w=workflowFor(p),chain=p.chains[0]||'primary chain',fee=chain==='Ethereum'?4:chain==='Bitcoin'?2:1;
+  const mint=w.label==='Collateralized mint',setup=mint?3:w.label==='Liquidity test'?3:2,probe=mint?3:1,exit=mint?5:['Liquidity test','Stake and exit test','Bounded trading test'].includes(w.label)?3:2;
+  const capital=FARM.capital_usd,days=FARM.horizon_days,product=w.label==='Coverage review'?10:2;
+  const expand=(s:string)=>s.replaceAll('$40',`$${capital.toLocaleString('en-US')}`).replaceAll('$8',`$${Math.floor(capital*.2).toLocaleString('en-US')}`).replaceAll('$20 of each',`$${(capital/2).toLocaleString('en-US')} of each`);
+  const steps=[
+    {when:'Day 0',text:`Research ${p.name} using its official documentation. Check ${w.check}. Verify assets, minimums, eligibility, all wallet calls and the withdrawal route. Stay research-only if any required input is absent.`,cost_usd:0,principal_usd:0,active_minutes:15,transactions:0},
+    {when:'Day 1',text:`Use a separate wallet on ${chain}. Fund supported collateral and native fees with up to two transfers. Capital cap $${capital}; fees have a separate reserve. Quote every call first; these are assumed ceilings, not observed gas.`,cost_usd:2*fee,principal_usd:capital,active_minutes:15,transactions:2},
+    {when:'Day 1',text:`On the verified ${p.name} app, ${expand(w.enter)}. Save the transaction hashes and opening balance. Apply the stricter product minimum and safety rule; do not borrow to fund this plan.`,cost_usd:setup*fee,principal_usd:0,active_minutes:mint?25:20,transactions:setup},
+    {when:'Day 7',text:`${expand(w.use)}. ${mint?'Record debt, collateral and received amounts before and after the probe.':'For a redeemable position, test a $5 withdrawal, record receipt and delay, and restore the same $5 only if the route works.'} Stop if the probe fails.`,cost_usd:probe*fee,principal_usd:0,active_minutes:15,transactions:probe},
+    {when:'Weekly',text:`Check ${w.monitor} once a week for ${days} days. Record balances and rule changes without manufactured volume or repeated deposits. Full-cap economics are an optimistic static allocation scenario; actual product usage may deploy less.`,cost_usd:0,principal_usd:0,active_minutes:5*Math.ceil(days/7),transactions:0},
+    {when:'Weekly',text:`Recalculate token-record proxy, TVL and net economics from a new verified record before adding capital. Stop adding if TVL falls 20% from this snapshot, withdrawal terms worsen, costs breach the reserve, or the modeled drop no longer clears carry and time.`,cost_usd:0,principal_usd:0,active_minutes:0,transactions:0},
+    {when:`Day ${days}`,text:`Exit ${p.name}: ${w.exit}. Product fees share a single $${product} ceiling over the entire lifecycle. Queues and settlement can extend this research horizon; retain native gas until every obligation is settled.`,cost_usd:exit*fee+product,principal_usd:0,active_minutes:mint?25:20,transactions:exit},
+    {when:'After exit',text:`Reconcile capital, transaction fees, product fees and any principal loss. Save the ${p.name} balance and transaction ledger offline, verify debt is zero where relevant, and return unused assets to storage. No eligibility, allocation or token launch is promised.`,cost_usd:0,principal_usd:0,active_minutes:10,transactions:0}
+  ];
+  // Deposit and restoration both need a call; budget a separate restoration for non-mint positions.
+  if(!mint){steps[3]!.transactions++;steps[3]!.cost_usd+=fee;}
+  const count=steps.reduce((n,s)=>n+s.transactions,0),gas=count*fee,active=steps.reduce((n,s)=>n+s.active_minutes,0);
+  const economicApplicable=['Curated vault','Supply-only lending','Liquidity test','Yield-position test','Stake and exit test','Collateralized mint'].includes(w.label);
+  return {chain,capital_usd:capital,gas_cap_usd:gas,product_fee_cap_usd:product,spend_cap_usd:gas+product,setup_actions:setup,exit_actions:exit,hold_days:days,active_minutes:active,workflow:w.label,access_gated:w.gated,economic_applicable:economicApplicable,transaction_count:count,gas_action_cap_usd:fee,steps,transaction_budget:{gas_action_cap_usd:fee,stages:steps.filter(s=>s.transactions).map(s=>({stage:s.when,actions:s.text,transactions:s.transactions,active_minutes:s.active_minutes}))}};
+}
+export function farmStrings(plan:ReturnType<typeof planFor>):string[]{return plan.steps.map(s=>{const v=`${s.when}: ${s.text} Cost: $${s.cost_usd} fees${s.principal_usd?`; $${s.principal_usd} reusable principal`:''}. Time: ${s.active_minutes} active min. Transactions: up to ${s.transactions}.`;if(v.length<20||v.length>600)throw Error(`Farm step length ${v.length}`);return v;});}
+export function economics(r:any,capital=FARM.capital_usd,share=FARM.drop_share,days=FARM.horizon_days){const plan=r.plan,drop=r.implied_value_usd*share*capital/(r.tvl_usd+capital),fees=plan.spend_cap_usd,net=drop-fees,carry=capital*FARM.tbill_rate*days/365,hours=(plan.active_minutes-5*Math.ceil(plan.hold_days/7)+5*Math.ceil(days/7))/60;const verdict=plan.access_gated||!plan.economic_applicable?'Skip':net>carry&&net/hours>FARM.hourly_hurdle?'Farm now':net>0?'Marginal':'Skip';return {drop,fees,net,carry,hours,net_per_hour:net/hours,after_carry:net-carry,verdict};}

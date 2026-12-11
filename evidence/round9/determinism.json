@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "comparison": "Buffer.equals for every artifact in two initially empty output directories",
+  "first": "evidence/round9/clean-build-a",
+  "second": "out",
+  "snapshot_sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+  "files": {
+    "board.json": {
+      "bytes": 1528774,
+      "sha256": "f51e5984e1d0d2e99bbbdc89d24adc705c551b69dd22b0341797d009b20bc19d"
+    },
+    "dashboard/app.css": {
+      "bytes": 11900,
+      "sha256": "b0c793f24e8debff5ec2d9f09721cc3e176de69c398d5df63efd31b8043fed48"
+    },
+    "dashboard/app.js": {
+      "bytes": 26110,
+      "sha256": "220f7eb427924e774b2ade2afbdfb378e3dbc77f1646db174a4931ecf8c3e01f"
+    },
+    "dashboard/detail.js": {
+      "bytes": 10413,
+      "sha256": "d7b9e9da36685c894e4f65eb72c82d13029825fc82a2178de47c861fc6694e24"
+    },
+    "dashboard/index.html": {
+      "bytes": 517,
+      "sha256": "82c095881edfdd5d2e9f71b371f553cd5bbbcfc313b61acfdce0535c1f5d906e"
+    },
+    "dashboard/model-audit.js": {
+      "bytes": 10296,
+      "sha256": "0dbd8b757310089983bc1606359d923052d12916d6947976f5cc2fc98652ca32"
+    },
+    "data.js": {
+      "bytes": 2054122,
+      "sha256": "a5245b334e989e97bd0620d86966954572ec56a2c11734a7bec25430aaac3204"
+    },
+    "dossier.json": {
+      "bytes": 987846,
+      "sha256": "06eb86a404ec4e53d69dc0449ea53193b9792821c777bef43ba03e41ac513e3e"
+    },
+    "screenshots/01-board.png": {
+      "bytes": 216924,
+      "sha256": "86e324c2ad138c262daec3ec4a7962363ac4faf363c791dc633039b2b078f304"
+    },
+    "screenshots/02-detail-rank-1.png": {
+      "bytes": 283814,
+      "sha256": "4ab60ef973fd3e2f85c01b3a0da2e9a98241fdf6c7a82cff0614a374534aaf9a"
+    },
+    "screenshots/03-filtered.png": {
+      "bytes": 194035,
+      "sha256": "5481b12f196683ede629024a66a15ae2eeb2f2edfe39018b99e2209c0cec8a0f"
+    }
+  },
+  "artifact_count": 11,
+  "dashboard_bytes": 59236,
+  "protected_hashes": {
+    "vendor/makefun-board.ts": "9ca51b6e5cd84fe46cb0efa61e2ea99365a1fb0e21f2b75e6007f977f0dc326e",
+    "screenshots-proof.json": "60a2dde6738c3b59ae2a77dbe40a85182c88c2126ddb820a86a04228071cc815",
+    "scripts/check.mjs": "6aa7eb746255cb1ab86661ac0c7f4ccf0bce1a3034884536a4f3929afdba5753",
+    "screenshots/01-board.png": "86e324c2ad138c262daec3ec4a7962363ac4faf363c791dc633039b2b078f304",
+    "screenshots/02-detail-rank-1.png": "4ab60ef973fd3e2f85c01b3a0da2e9a98241fdf6c7a82cff0614a374534aaf9a",
+    "screenshots/03-filtered.png": "5481b12f196683ede629024a66a15ae2eeb2f2edfe39018b99e2209c0cec8a0f"
+  },
+  "source_sha256": {
+    "main.ts": "56b0d7e04eb972e31817648b6f0d45d132452ae0497c5edfaf7488d41c1420c3",
+    "lib/farm.ts": "d2fb070fd7d47b47181de41b19e673b170e099fdc034013d6acc195eb5444a10",
+    "lib/fit.ts": "2396f2c23516d95ea64707d0e679c54044b820aef88a01f33418839395196ea2",
+    "lib/legacy-v13.ts": "143a3cfb95b38b62bc8898f9457254225e3db4d52914ffb32ebb0fb8427504a7",
+    "lib/model.ts": "0b06846d96115ce6984938ca292f2129fe7370d50f45a2e9c982438181e7700f",
+    "dashboard/app.css": "b0c793f24e8debff5ec2d9f09721cc3e176de69c398d5df63efd31b8043fed48",
+    "dashboard/app.js": "220f7eb427924e774b2ade2afbdfb378e3dbc77f1646db174a4931ecf8c3e01f",
+    "dashboard/detail.js": "d7b9e9da36685c894e4f65eb72c82d13029825fc82a2178de47c861fc6694e24",
+    "dashboard/index.html": "82c095881edfdd5d2e9f71b371f553cd5bbbcfc313b61acfdce0535c1f5d906e"
+  }
+}
