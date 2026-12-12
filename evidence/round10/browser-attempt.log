@@ -1,0 +1,12 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: read ECONNRESET
+    at Pipe.onStreamRead (node:internal/stream_base_commons:221:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+
+Node.js v24.22.1

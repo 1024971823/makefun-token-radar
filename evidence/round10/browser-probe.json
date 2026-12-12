@@ -1,0 +1,27 @@
+{
+  "executable": "/opt/meta-chromium/chrome",
+  "args": [
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    "--disable-crashpad-for-testing",
+    "--disable-background-networking",
+    "--no-first-run",
+    "--renderer-process-limit=1",
+    "--user-data-dir=/home/hatch/workspace/makefun/build/token-radar-01/evidence/round10/.probe-profile",
+    "--allow-file-access-from-files",
+    "--hatch-webgl-allowed-domains-file=/var/lib/hatch-browser/rootfs-base/usr/share/hatch/chromium/webgl-allowed-domains.txt",
+    "--hatch-webgl-allowed-domains-sha256=8097045f0459c96c4cdc76e3a1af4e0f43f640b4b59c43d6db35e3641c0264c6",
+    "--dump-dom",
+    "file:///home/hatch/workspace/makefun/build/token-radar-01/out/dashboard/index.html"
+  ],
+  "status": null,
+  "signal": "SIGABRT",
+  "error": "spawnSync /opt/meta-chromium/chrome EPERM",
+  "stderr": "[11:11:1211/145915.051048:FATAL:content/browser/sandbox_host_linux.cc:41] Check failed: . shutdown: Operation not permitted (1)\n",
+  "stdout_bytes": 0,
+  "rendered": false,
+  "screenshots_captured": false,
+  "proof_modified": false
+}

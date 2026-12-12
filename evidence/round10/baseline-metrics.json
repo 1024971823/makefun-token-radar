@@ -1,0 +1,417 @@
+{
+  "rank1": {
+    "slug": "veda",
+    "name": "Veda",
+    "implied_value_usd": 20854087,
+    "launch_value_usd": 50018310,
+    "token_odds": 0.41692905874583974,
+    "rank_range": [
+      1,
+      3
+    ]
+  },
+  "rows": 189,
+  "value": {
+    "stages": [
+      {
+        "term": "Base rate / intercept",
+        "kept": true,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.6496480331399782,
+          "median_factor": 2.0798066538127182
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 0.9886601007593075,
+          "median_factor": 4.209387692654556
+        }
+      },
+      {
+        "term": "size",
+        "kept": true,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.5306460896623729,
+          "median_factor": 1.9752021551622299
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 0.9849444367750172,
+          "median_factor": 4.023381126100831
+        }
+      },
+      {
+        "term": "age",
+        "kept": false,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.5980796313580113,
+          "median_factor": 2.45220928341027
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 0.9757675916820622,
+          "median_factor": 5.202583190509963
+        }
+      },
+      {
+        "term": "growth",
+        "kept": false,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.5289465582045753,
+          "median_factor": 1.8595333680425625
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 1.0446488558097051,
+          "median_factor": 4.687724055269679
+        }
+      },
+      {
+        "term": "chains",
+        "kept": false,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.6540726885145047,
+          "median_factor": 2.4336065187715654
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 0.9639592440711348,
+          "median_factor": 2.4723570015793612
+        }
+      },
+      {
+        "term": "category",
+        "kept": false,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.6970257874432118,
+          "median_factor": 2.9231246862784115
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 1.0307071342283365,
+          "median_factor": 2.142170568728603
+        }
+      },
+      {
+        "term": "placebo",
+        "kept": false,
+        "validation": {
+          "n": 19,
+          "rmse_log10": 0.7501404455006434,
+          "median_factor": 2.8643957379126785
+        },
+        "test": {
+          "n": 20,
+          "rmse_log10": 1.2206892077075606,
+          "median_factor": 4.693367477650447
+        }
+      }
+    ],
+    "holdout": {
+      "n": 20,
+      "rmse_log10": 0.9849444367750172,
+      "median_factor": 4.023381126100831
+    },
+    "baseline_v13": {
+      "n": 20,
+      "rmse_log10": 1.048779586544702,
+      "median_factor": 4.578868493461121
+    },
+    "coverage": {
+      "p25_p75": 0.1,
+      "p10_p90": 0.4,
+      "n": 20
+    },
+    "residual_quantiles": [
+      -0.8128161690714704,
+      -0.5503783877329362,
+      0.08736957559929037,
+      0.28259353954692495
+    ],
+    "split": {
+      "train": 45,
+      "validation": 19,
+      "test": 20
+    }
+  },
+  "odds": {
+    "stages": [
+      {
+        "term": "Base rate / intercept",
+        "kept": true,
+        "validation": {
+          "n": 102,
+          "brier": 0.2513413484486559,
+          "auc": 0.5
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.24273342409436205,
+          "auc": 0.5
+        }
+      },
+      {
+        "term": "age",
+        "kept": true,
+        "validation": {
+          "n": 102,
+          "brier": 0.22036064860204851,
+          "auc": 0.7203846153846154
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.21264222237646754,
+          "auc": 0.6822222222222222
+        }
+      },
+      {
+        "term": "size",
+        "kept": false,
+        "validation": {
+          "n": 102,
+          "brier": 0.2218307343985262,
+          "auc": 0.7084615384615385
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.2049723774670624,
+          "auc": 0.7133333333333334
+        }
+      },
+      {
+        "term": "growth",
+        "kept": true,
+        "validation": {
+          "n": 102,
+          "brier": 0.21564212464709134,
+          "auc": 0.7503846153846154
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.20859593936488327,
+          "auc": 0.6792592592592592
+        }
+      },
+      {
+        "term": "chains",
+        "kept": false,
+        "validation": {
+          "n": 102,
+          "brier": 0.22204251821196572,
+          "auc": 0.7196153846153847
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.20532186792623563,
+          "auc": 0.7103703703703703
+        }
+      },
+      {
+        "term": "category",
+        "kept": true,
+        "validation": {
+          "n": 102,
+          "brier": 0.20046930696305726,
+          "auc": 0.76
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.2180656431378451,
+          "auc": 0.6592592592592592
+        }
+      },
+      {
+        "term": "placebo",
+        "kept": false,
+        "validation": {
+          "n": 102,
+          "brier": 0.2010409474622592,
+          "auc": 0.7580769230769231
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.21933618981799305,
+          "auc": 0.6651851851851852
+        }
+      }
+    ],
+    "holdout": {
+      "n": 75,
+      "brier": 0.2180656431378451,
+      "auc": 0.6592592592592592
+    },
+    "baseline": {
+      "n": 75,
+      "brier": 0.24273342409436205,
+      "auc": 0.5
+    },
+    "sample_size": 418,
+    "positive_count": 229,
+    "label": "Snapshot token-record proxy; actual launch dates absent. Not calibrated future launch odds.",
+    "split": {
+      "train": 241,
+      "validation": 102,
+      "test": 75
+    }
+  },
+  "terms": {
+    "as_of": "2026-11-14",
+    "value": {
+      "kind": "value",
+      "terms": [
+        "size"
+      ],
+      "beta": [
+        7.141448275998746,
+        0.4670401879769372
+      ],
+      "categories": [],
+      "age_fill_days": 855.5,
+      "as_of": "2026-11-14"
+    },
+    "odds": {
+      "kind": "odds",
+      "terms": [
+        "age",
+        "growth",
+        "category"
+      ],
+      "beta": [
+        -1.2699256581407898,
+        1.3887836456616451,
+        -1.5614274429902084,
+        0.35877943502807863,
+        0.5321098858087618,
+        -0.5860629547450155,
+        -0.2968043972964993,
+        -0.5221858886976828,
+        -0.6342153629630773,
+        0.3377319504754801,
+        -0.5616333694695406,
+        -0.005064071608953143,
+        0.27072368898752575,
+        0.43102167450872364,
+        -0.2292726084597737,
+        0.5969584733473305,
+        -0.34009761038061226,
+        -0.08399954793141423,
+        -0.1407507585675179,
+        0.620349068683921,
+        -0.07075294002483638,
+        -0.4380313541619445,
+        0.7779894699340185,
+        0.6552884368675256,
+        0.3669136563145236,
+        -0.08546689688611452,
+        0.15016636055697666,
+        -0.36564535694383893,
+        -0.7175232854274166,
+        0.7635974573692377,
+        -0.10666703559106448,
+        -0.5708423735982927,
+        0.7273530025429988,
+        -0.08035355805355007,
+        0.15223856384633974,
+        -0.6018112333035955,
+        -1.3824064705164871,
+        0.35177954934560124,
+        -0.29197840263420244,
+        -0.49828831809907936,
+        0.49561487919555974,
+        0.32547193073391734,
+        -0.23736968277596587,
+        0.2920980945916134,
+        0.003271432204498436
+      ],
+      "categories": [
+        "AI Agents",
+        "Algo-Stables",
+        "Basis Trading",
+        "CDP",
+        "CDP Manager",
+        "CeDeFi",
+        "Chain",
+        "Collateral Management",
+        "Collateral Markets",
+        "Crypto Card Issuer",
+        "DOR",
+        "Decentralized AI",
+        "Derivatives",
+        "Dexs",
+        "Dual-Token Stablecoin",
+        "Farm",
+        "Governance Incentives",
+        "Indexes",
+        "Insurance",
+        "Interest Rate Derivatives",
+        "Launchpad",
+        "Lending",
+        "Leveraged Farming",
+        "Liquidity Manager",
+        "NFT Marketplace",
+        "OTC Marketplace",
+        "Onchain Capital Allocator",
+        "Options",
+        "Payments",
+        "Prediction Market",
+        "Privacy",
+        "RWA",
+        "Reserve Currency",
+        "Restaking",
+        "Risk Curators",
+        "Stablecoin Issuer",
+        "Stablecoin Wrapper",
+        "Staking Pool",
+        "Synthetics",
+        "Token Locker",
+        "Uncollateralized Lending",
+        "Yield",
+        "Yield Aggregator"
+      ],
+      "age_fill_days": 544,
+      "as_of": "2026-11-14"
+    },
+    "residual_quantiles": [
+      -0.8128161690714704,
+      -0.5503783877329362,
+      0.08736957559929037,
+      0.28259353954692495
+    ],
+    "bootstrap": {
+      "replicates": 128,
+      "seed": 20261211
+    },
+    "farm": {
+      "capital_usd": 10000,
+      "drop_share": 0.075,
+      "horizon_days": 84,
+      "tbill_rate": 0.04,
+      "hourly_hurdle": 25
+    }
+  },
+  "ledger": {
+    "total": 758,
+    "ranked": 189,
+    "live": 416,
+    "excluded": 153
+  },
+  "farm_now": 55,
+  "integrity": {
+    "row_count": 189,
+    "sum_usd": 769320264,
+    "checksum": "cc83d24b",
+    "checksum_spec": "FNV1a32 rank|slug|implied newline (no terminal newline)",
+    "watchlist_covered": 40,
+    "watchlist_expected": 40,
+    "ledger_count": 758,
+    "ledger_expected": 758,
+    "model_recomputed": 189,
+    "board_sha256": "f51e5984e1d0d2e99bbbdc89d24adc705c551b69dd22b0341797d009b20bc19d"
+  },
+  "dashboard_bytes": 59236
+}

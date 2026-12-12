@@ -1,0 +1,58 @@
+{
+  "round": 10,
+  "complete": true,
+  "commands": {
+    "node scripts/check.mjs": {
+      "exit_code": 0,
+      "log": "evidence/round10/check.log"
+    },
+    "node scripts/model-check.mjs": {
+      "exit_code": 0,
+      "log": "evidence/round10/model-check.log"
+    },
+    "node scripts/determinism-check.mjs": {
+      "exit_code": 0,
+      "log": "evidence/round10/determinism.log",
+      "byte_identical_files": 11
+    }
+  },
+  "dashboard_bytes": 61100,
+  "limit_bytes": 64000,
+  "board_rows": 198,
+  "board_sum_usd": 835220134,
+  "rank1": {
+    "slug": "veda",
+    "name": "Veda",
+    "implied_value_usd": 22927301,
+    "launch_value_usd": 50018310,
+    "token_odds": 0.4583781676017852,
+    "rank_range": [
+      1,
+      2
+    ]
+  },
+  "ledger": {
+    "total": 758,
+    "ranked": 198,
+    "live": 416,
+    "excluded": 144
+  },
+  "watchlist": "40/40",
+  "checksum": "ac941d88",
+  "farm_now": 62,
+  "protected_files_unchanged": true,
+  "final_source_hashes_match_build_manifest": true,
+  "artifact_hashes_match_both_clean_builds": true,
+  "log_sha256": {
+    "check.log": "6f75f18ad969e390b740e074a2b23524c72a2104ca0e7ce87ce886d7de3eaf00",
+    "model-check.log": "1cac91180c81a3e3d820de06a268c01f7d1c685d710d1cd01ecbdc9a8ecbd8e7",
+    "determinism.log": "23de307142029778b071c914c466140c4e91e876c05d82f6c52c7efbbc335dac"
+  },
+  "browser_render_verified": false,
+  "browser_failure": "[11:11:1211/145915.051048:FATAL:content/browser/sandbox_host_linux.cc:41] Check failed: . shutdown: Operation not permitted (1)\n",
+  "screenshots_content": "UNVERIFIED/stale; coordinator recapture required",
+  "screenshots_and_proof_modified": false,
+  "capture_script_run": false,
+  "git_commit_created": false,
+  "subagents_started": 0
+}

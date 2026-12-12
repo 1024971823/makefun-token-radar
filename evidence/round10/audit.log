@@ -1,0 +1,3 @@
+odds {"survivors":1,"selected":{"terms":["age","growth","category"],"tuning":{"ridge":0.3,"category_ridge":3,"category_mode":"exchangeable"},"validation":{"n":102,"brier":0.1982463954922724,"auc":0.7738461538461539},"test":{"n":75,"brier":0.21110533919041832,"auc":0.6844444444444444}},"placebo_rejected":true}
+value {"survivors":0,"selected":{"terms":["size"],"validation":{"n":19,"rmse_log10":0.530646089662374,"median_factor":1.9752021551622256},"test":{"n":20,"rmse_log10":0.9849444367750161,"median_factor":4.023381126100814}},"placebo_rejected":true}
+preview {"sum":800519477,"rank1":{"slug":"veda","old":20854087,"launch":50018309.79924565,"odds":0.45837816760178535,"implied":22927301}}

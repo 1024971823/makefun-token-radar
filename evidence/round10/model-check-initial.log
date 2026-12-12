@@ -1,0 +1,26 @@
+PASS independent fit: Cholesky IRLS, all 300 candidates, two-fold decisions, segment calibration, stages, splits, coefficients, 84 peer predictions, Brier, rank-sum AUC, RMSE, v1.3 and both rejected placebos
+PASS independent board: 198 values, bands and all 128 bootstrap rank ranges
+PASS isolation, duplicate-token grouping, 758-record ledger, checksums and eight-step fee/time/transaction ledgers
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 27990178
+- 22927301
+
+    at file:///home/hatch/workspace/makefun/build/token-radar-01/scripts/model-check.mjs:50:99
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 27990178,
+  expected: 22927301,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

@@ -1,0 +1,581 @@
+{
+  "method": "finite sample order statistic ceil((n+1)*nominal) of absolute training-only leave-one-out log errors",
+  "train_bands": [
+    -1.133028698982646,
+    -0.6241962039815948,
+    0.6241962039815948,
+    1.133028698982646
+  ],
+  "full_bands": [
+    -1.0525060430641437,
+    -0.5127247145532571,
+    0.5127247145532571,
+    1.0525060430641437
+  ],
+  "coverage": {
+    "validation": {
+      "n": 19,
+      "old": [
+        9,
+        15
+      ],
+      "new": [
+        14,
+        18
+      ]
+    },
+    "test": {
+      "n": 20,
+      "old": [
+        2,
+        8
+      ],
+      "new": [
+        10,
+        17
+      ]
+    }
+  },
+  "training_loo": [
+    {
+      "slug": "anvil",
+      "error": 1.550930633023439
+    },
+    {
+      "slug": "aura",
+      "error": -0.45131500863484286
+    },
+    {
+      "slug": "benqi-lending",
+      "error": 0.006852579946654127
+    },
+    {
+      "slug": "bifi",
+      "error": -1.634346014973286
+    },
+    {
+      "slug": "bitway-earn",
+      "error": 2.2339973381529727
+    },
+    {
+      "slug": "blur-bids",
+      "error": 0.7004629468725249
+    },
+    {
+      "slug": "cap",
+      "error": 1.0882455542202094
+    },
+    {
+      "slug": "chutes",
+      "error": 1.0360222935705896
+    },
+    {
+      "slug": "concentrator",
+      "error": -2.1240734185884462
+    },
+    {
+      "slug": "concrete",
+      "error": -0.3598107896410704
+    },
+    {
+      "slug": "convex-finance",
+      "error": 0.8748732318954046
+    },
+    {
+      "slug": "dolomite",
+      "error": -0.13079730197491898
+    },
+    {
+      "slug": "equilibria",
+      "error": 0.3860072006291657
+    },
+    {
+      "slug": "evaa-protocol",
+      "error": 0.3301701885645564
+    },
+    {
+      "slug": "exactly",
+      "error": -1.0348934354907577
+    },
+    {
+      "slug": "fables",
+      "error": -0.7737532991718574
+    },
+    {
+      "slug": "flying-tulip-lend",
+      "error": 1.1202266859549834
+    },
+    {
+      "slug": "gearbox",
+      "error": -0.26353976672408674
+    },
+    {
+      "slug": "grove-finance",
+      "error": -0.9165999604952432
+    },
+    {
+      "slug": "harvest-finance",
+      "error": -0.15751656699376337
+    },
+    {
+      "slug": "hegic",
+      "error": 0.546837500846302
+    },
+    {
+      "slug": "huma",
+      "error": -0.27697260813601443
+    },
+    {
+      "slug": "kaio",
+      "error": 0.2911401225155375
+    },
+    {
+      "slug": "kava-lend",
+      "error": -1.840827413081928
+    },
+    {
+      "slug": "kinetic",
+      "error": -1.385304063939435
+    },
+    {
+      "slug": "osmosis-dex",
+      "error": 0.8445512645967282
+    },
+    {
+      "slug": "pinksale",
+      "error": 0.11144524087926634
+    },
+    {
+      "slug": "quickswap-dex",
+      "error": -0.6241962039815948
+    },
+    {
+      "slug": "reservoir-protocol",
+      "error": -1.2474221232987635
+    },
+    {
+      "slug": "sdai",
+      "error": 0.7023120243376733
+    },
+    {
+      "slug": "serum",
+      "error": -0.5655269960598883
+    },
+    {
+      "slug": "solomon-usdv",
+      "error": 0.1656901489446488
+    },
+    {
+      "slug": "solstice",
+      "error": -0.32051788669307013
+    },
+    {
+      "slug": "ston.fi",
+      "error": 0.7269034911757573
+    },
+    {
+      "slug": "streamflow",
+      "error": -0.5633521165820512
+    },
+    {
+      "slug": "superfluid",
+      "error": -0.5106661301683452
+    },
+    {
+      "slug": "team-finance",
+      "error": -0.46004186220696464
+    },
+    {
+      "slug": "tectonic",
+      "error": -0.4765751516877669
+    },
+    {
+      "slug": "thorchain-dex",
+      "error": 1.3042770203188738
+    },
+    {
+      "slug": "treehouse-protocol",
+      "error": -0.3072654795535805
+    },
+    {
+      "slug": "usd-ai",
+      "error": 0.6710299289926828
+    },
+    {
+      "slug": "usual-usd0",
+      "error": 0.31318405199983146
+    },
+    {
+      "slug": "veranta",
+      "error": 0.8947759184615183
+    },
+    {
+      "slug": "zama",
+      "error": 1.133028698982646
+    },
+    {
+      "slug": "zyfai",
+      "error": -0.19028950031473083
+    }
+  ],
+  "full_loo": [
+    {
+      "slug": "acryptos",
+      "error": -1.5037176308968738
+    },
+    {
+      "slug": "anvil",
+      "error": 1.4889596866592887
+    },
+    {
+      "slug": "api3",
+      "error": 0.8534892428710793
+    },
+    {
+      "slug": "aquarius-stellar",
+      "error": 0.09889694706162912
+    },
+    {
+      "slug": "aura",
+      "error": -0.46740742896857557
+    },
+    {
+      "slug": "badger-dao",
+      "error": 0.021522319985168906
+    },
+    {
+      "slug": "beefy",
+      "error": -0.48544360721194313
+    },
+    {
+      "slug": "belt-finance",
+      "error": -1.0525060430641437
+    },
+    {
+      "slug": "benqi-lending",
+      "error": -0.04481395245733249
+    },
+    {
+      "slug": "bifi",
+      "error": -1.6477577868514879
+    },
+    {
+      "slug": "bitway-earn",
+      "error": 2.174625797363092
+    },
+    {
+      "slug": "blur-bids",
+      "error": 0.6356631616476895
+    },
+    {
+      "slug": "brickken",
+      "error": -0.19821080972197436
+    },
+    {
+      "slug": "cap",
+      "error": 1.0127255578590444
+    },
+    {
+      "slug": "chutes",
+      "error": 0.9760478640267992
+    },
+    {
+      "slug": "concentrator",
+      "error": -2.1572069094970305
+    },
+    {
+      "slug": "concrete",
+      "error": -0.3690639068626523
+    },
+    {
+      "slug": "convex-finance",
+      "error": 0.7731834150177783
+    },
+    {
+      "slug": "dolomite",
+      "error": -0.1783430605965471
+    },
+    {
+      "slug": "ekubo",
+      "error": 0.05038497149123605
+    },
+    {
+      "slug": "enzyme-finance",
+      "error": -0.49992554909761394
+    },
+    {
+      "slug": "equilibria",
+      "error": 0.3226130775658313
+    },
+    {
+      "slug": "evaa-protocol",
+      "error": 0.2680321530145285
+    },
+    {
+      "slug": "exactly",
+      "error": -1.0538909507577305
+    },
+    {
+      "slug": "fables",
+      "error": -0.7953197848733571
+    },
+    {
+      "slug": "falcon-finance",
+      "error": 0.9060981906773314
+    },
+    {
+      "slug": "flokifi-locker",
+      "error": 1.6233442421298743
+    },
+    {
+      "slug": "flying-tulip-lend",
+      "error": 1.0559723723404941
+    },
+    {
+      "slug": "frankencoin",
+      "error": -0.07683207443758758
+    },
+    {
+      "slug": "fx-protocol",
+      "error": -0.710464644815725
+    },
+    {
+      "slug": "gains-network",
+      "error": 0.36558986812495303
+    },
+    {
+      "slug": "gearbox",
+      "error": -0.2987915624439835
+    },
+    {
+      "slug": "grove-finance",
+      "error": -0.9047383065472011
+    },
+    {
+      "slug": "harmonix-finance",
+      "error": -0.772932560537019
+    },
+    {
+      "slug": "harvest-finance",
+      "error": -0.19410917326612875
+    },
+    {
+      "slug": "hegic",
+      "error": 0.47935779612934015
+    },
+    {
+      "slug": "huma",
+      "error": -0.31356063317564614
+    },
+    {
+      "slug": "hydration-dex",
+      "error": 0.7519926774056948
+    },
+    {
+      "slug": "index-coop",
+      "error": -0.5145303464382176
+    },
+    {
+      "slug": "inverse-finance-firm",
+      "error": -0.05260480477152514
+    },
+    {
+      "slug": "kaio",
+      "error": 0.2361929039488516
+    },
+    {
+      "slug": "kava-lend",
+      "error": -1.8518423339041992
+    },
+    {
+      "slug": "kinetic",
+      "error": -1.4147220456704797
+    },
+    {
+      "slug": "liqwid",
+      "error": -0.09274053638208421
+    },
+    {
+      "slug": "looped-hype",
+      "error": 0.17770846965277384
+    },
+    {
+      "slug": "mansory",
+      "error": 0.20158086558686486
+    },
+    {
+      "slug": "merlinswap",
+      "error": -1.4325249803598257
+    },
+    {
+      "slug": "metalx-lending",
+      "error": 0.07146539376961192
+    },
+    {
+      "slug": "morpheusai",
+      "error": 0.2197692151197315
+    },
+    {
+      "slug": "osmosis-dex",
+      "error": 0.7776506613288495
+    },
+    {
+      "slug": "pinksale",
+      "error": 0.05257669433919946
+    },
+    {
+      "slug": "quickswap-dex",
+      "error": -0.6567511185290371
+    },
+    {
+      "slug": "railgun",
+      "error": 0.882689813597527
+    },
+    {
+      "slug": "rain",
+      "error": 2.8570307301486952
+    },
+    {
+      "slug": "re",
+      "error": 0.15640259817559982
+    },
+    {
+      "slug": "reserve-protocol",
+      "error": 0.9916024757669318
+    },
+    {
+      "slug": "reservoir-protocol",
+      "error": -1.279548872387843
+    },
+    {
+      "slug": "resolv-usr",
+      "error": 0.2723665434348978
+    },
+    {
+      "slug": "resupply",
+      "error": -0.8255120380656047
+    },
+    {
+      "slug": "sdai",
+      "error": 0.6426485328370964
+    },
+    {
+      "slug": "serum",
+      "error": -0.5890444833926234
+    },
+    {
+      "slug": "solomon-usdv",
+      "error": 0.11463279214551181
+    },
+    {
+      "slug": "solstice",
+      "error": -0.3580186546526892
+    },
+    {
+      "slug": "ston.fi",
+      "error": 0.6673068136419149
+    },
+    {
+      "slug": "streamflow",
+      "error": -0.5783943438501961
+    },
+    {
+      "slug": "stusdt",
+      "error": -0.0028941875689905746
+    },
+    {
+      "slug": "superfluid",
+      "error": -0.5127247145532571
+    },
+    {
+      "slug": "sushiswap",
+      "error": 0.7872582498592476
+    },
+    {
+      "slug": "team-finance",
+      "error": -0.49510607928162964
+    },
+    {
+      "slug": "tectonic",
+      "error": -0.5001851649791434
+    },
+    {
+      "slug": "thorchain-dex",
+      "error": 1.242382074160383
+    },
+    {
+      "slug": "tornado-cash",
+      "error": -0.19898267551530124
+    },
+    {
+      "slug": "treehouse-protocol",
+      "error": -0.3466973581162329
+    },
+    {
+      "slug": "uranium.io",
+      "error": 0.2844883158228784
+    },
+    {
+      "slug": "usd-ai",
+      "error": 0.5958110823333406
+    },
+    {
+      "slug": "usual-usd0",
+      "error": 0.2522743203338551
+    },
+    {
+      "slug": "veranta",
+      "error": 0.831222976486951
+    },
+    {
+      "slug": "wise-token",
+      "error": -0.05554412901328475
+    },
+    {
+      "slug": "xsy",
+      "error": 0.3979395865859833
+    },
+    {
+      "slug": "yield-basis",
+      "error": 0.05087069352809998
+    },
+    {
+      "slug": "yield-yak-aggregator",
+      "error": -1.1585780734484756
+    },
+    {
+      "slug": "zama",
+      "error": 1.066522152644541
+    },
+    {
+      "slug": "zerobase-cedefi",
+      "error": 0.2385272830874279
+    },
+    {
+      "slug": "zyfai",
+      "error": -0.220722865673629
+    }
+  ],
+  "interval_scores": {
+    "validation": {
+      "central": {
+        "old": 1.1786463598313766,
+        "new": 1.534845578389379
+      },
+      "wide": {
+        "old": 1.5443057300374965,
+        "new": 2.3905841555578387
+      }
+    },
+    "test": {
+      "central": {
+        "old": 2.9558574202353327,
+        "new": 2.468977876994895
+      },
+      "wide": {
+        "old": 5.412370404142319,
+        "new": 3.546413881881938
+      }
+    }
+  }
+}
