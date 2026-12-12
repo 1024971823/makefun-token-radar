@@ -1,0 +1,48 @@
+PASS cohorts2-3 1163751117
+PASS cohorts2-27 1177358015
+DONE 48 [
+  {
+    id: 'cohorts2-3',
+    cohort: 'all_operating',
+    terms: [ 'years', 'size', 'age_missing', 'growth', 'category' ],
+    tuning: { ridge: 1, category_ridge: 30, category_mode: 'exchangeable' },
+    validation: { n: 102, brier: 0.1826658133007305, auc: 0.8065384615384615 },
+    test: { n: 75, brier: 0.18754065699940572, auc: 0.762962962962963 },
+    walk_forward: {
+      n: 181,
+      brier: 0.21215890016075065,
+      auc: 0.6235144312393888,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 314,
+      purged_n: 45,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1163751117
+  },
+  {
+    id: 'cohorts2-27',
+    cohort: 'union',
+    terms: [ 'years', 'size', 'age_missing', 'growth', 'category' ],
+    tuning: { ridge: 1, category_ridge: 30, category_mode: 'exchangeable' },
+    validation: { n: 102, brier: 0.1841286048568654, auc: 0.805 },
+    test: { n: 75, brier: 0.18726586005191953, auc: 0.7651851851851852 },
+    walk_forward: {
+      n: 181,
+      brier: 0.2129930220794545,
+      auc: 0.6174306734578382,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1177358015
+  }
+]

@@ -1,0 +1,72 @@
+PASS interactions-odds-24 1184508971
+PASS interactions-odds-30 1177251030
+DONE odds 54 [
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'size_missing',
+      'growth',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-odds-24',
+    validation: { n: 102, brier: 0.18412721157669454, auc: 0.8046153846153846 },
+    test: { n: 75, brier: 0.18724623405113647, auc: 0.7651851851851852 },
+    walk_forward: {
+      n: 181,
+      brier: 0.2129930220794545,
+      auc: 0.6174306734578382,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1184508971
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'growth',
+      'growth_missing',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-odds-30',
+    validation: { n: 102, brier: 0.18410872670486506, auc: 0.8046153846153846 },
+    test: { n: 75, brier: 0.18726601974087037, auc: 0.7651851851851852 },
+    walk_forward: {
+      n: 181,
+      brier: 0.21302258908952335,
+      auc: 0.6177136389360498,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1177251030
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "command": "node scripts/continuation-check.mjs",
+  "exit_code": 1,
+  "finished_at": "2026-12-12T00:43:11.362Z"
+}

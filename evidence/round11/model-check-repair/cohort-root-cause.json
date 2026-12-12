@@ -1,0 +1,239 @@
+{
+  "trial": {
+    "id": "cohorts2-36",
+    "cohort": "nonstable",
+    "terms": [
+      "years",
+      "size",
+      "age_missing",
+      "category"
+    ],
+    "tuning": {
+      "ridge": 1,
+      "category_ridge": 30,
+      "category_mode": "exchangeable"
+    }
+  },
+  "archived_cohorts": {
+    "original": {
+      "n": 418,
+      "positive": 229
+    },
+    "operating": {
+      "n": 501,
+      "positive": 275
+    },
+    "noncustodial": {
+      "n": 576,
+      "positive": 339
+    },
+    "all_operating": {
+      "n": 603,
+      "positive": 352
+    },
+    "core": {
+      "n": 489,
+      "positive": 292
+    },
+    "union": {
+      "n": 576,
+      "positive": 339
+    },
+    "nonstable": {
+      "n": 461,
+      "positive": 276
+    }
+  },
+  "archived_validation": {
+    "n": 102,
+    "brier": 0.1915596720972159,
+    "auc": 0.808076923076923
+  },
+  "correct_nonstable": {
+    "n": 461,
+    "positive": 276,
+    "train": 273
+  },
+  "incorrect_nonstable": {
+    "n": 428,
+    "positive": 259,
+    "train": 254
+  },
+  "removed_rwa": [
+    {
+      "slug": "anemoy-capital",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "binaryx-platform",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "brickken",
+      "fold": "validation",
+      "label": 1
+    },
+    {
+      "slug": "clearpool-tpool",
+      "fold": "test",
+      "label": 1
+    },
+    {
+      "slug": "defa-by-invoicemate",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "ember",
+      "fold": "validation",
+      "label": 0
+    },
+    {
+      "slug": "estate-protocol",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "ethena-usdtb",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "frax-usd",
+      "fold": "test",
+      "label": 1
+    },
+    {
+      "slug": "goldfinger",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "huma",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "kaio",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "lofty",
+      "fold": "validation",
+      "label": 0
+    },
+    {
+      "slug": "mansory",
+      "fold": "test",
+      "label": 1
+    },
+    {
+      "slug": "onre",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "opentrade",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "paimon",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "plume-vaults",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "r25",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "re",
+      "fold": "test",
+      "label": 1
+    },
+    {
+      "slug": "realt-tokens",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "sky-rwa",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "solv-rwa",
+      "fold": "validation",
+      "label": 1
+    },
+    {
+      "slug": "stusdt",
+      "fold": "validation",
+      "label": 1
+    },
+    {
+      "slug": "sygnum-fiusd-liquidity-fund",
+      "fold": "validation",
+      "label": 0
+    },
+    {
+      "slug": "tangible-rwa",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "theo-network-thbill",
+      "fold": "validation",
+      "label": 0
+    },
+    {
+      "slug": "theo-network-thusd",
+      "fold": "train",
+      "label": 0
+    },
+    {
+      "slug": "uranium.io",
+      "fold": "test",
+      "label": 1
+    },
+    {
+      "slug": "usd-ai",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "usual-usd0",
+      "fold": "train",
+      "label": 1
+    },
+    {
+      "slug": "valos",
+      "fold": "test",
+      "label": 0
+    },
+    {
+      "slug": "vault-street",
+      "fold": "validation",
+      "label": 0
+    }
+  ],
+  "recomputed_validation_with_rwa": {
+    "n": 102,
+    "brier": 0.1915596720972159,
+    "auc": 0.808076923076923
+  },
+  "recomputed_validation_without_rwa": {
+    "n": 102,
+    "brier": 0.19513298296693968,
+    "auc": 0.8057692307692308
+  }
+}

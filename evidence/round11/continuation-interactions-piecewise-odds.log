@@ -1,0 +1,37 @@
+PASS interactions-piecewise-odds-24 1179890647
+DONE odds 42 [
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'small_size',
+      'growth',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-piecewise-odds-24',
+    validation: { n: 102, brier: 0.18352664627630474, auc: 0.8088461538461539 },
+    test: { n: 75, brier: 0.1868095520613959, auc: 0.7644444444444445 },
+    walk_forward: {
+      n: 181,
+      brier: 0.2130834969242762,
+      auc: 0.6177136389360498,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1179890647
+  }
+]
