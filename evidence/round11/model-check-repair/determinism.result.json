@@ -1,0 +1,5 @@
+{
+  "command": "node scripts/determinism-check.mjs",
+  "exit_code": 0,
+  "finished_at": "2026-12-12T00:44:49.437Z"
+}

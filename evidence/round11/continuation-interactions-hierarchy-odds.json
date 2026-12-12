@@ -1,0 +1,1295 @@
+{
+  "warning": "Adaptive economic and observation-missingness interactions. Reused A/B and same-snapshot listing-order stress, not launch validation.",
+  "baseline": {
+    "cohort": "noncustodial",
+    "terms": [
+      "years",
+      "size",
+      "age_missing",
+      "category"
+    ],
+    "tuning": {
+      "ridge": 1,
+      "category_ridge": 100,
+      "category_mode": "exchangeable"
+    },
+    "validation": {
+      "n": 102,
+      "brier": 0.18875501801785738,
+      "auc": 0.7984615384615384
+    },
+    "test": {
+      "n": 75,
+      "brier": 0.1912356995498795,
+      "auc": 0.7548148148148148
+    },
+    "walk_forward": {
+      "n": 181,
+      "brier": 0.21890574682178607,
+      "auc": 0.5814940577249575,
+      "folds": [
+        {
+          "train_n": 278,
+          "as_of": "2025-05-06",
+          "n": 36,
+          "brier": 0.24761000254507604,
+          "auc": 0.5892857142857143
+        },
+        {
+          "train_n": 321,
+          "as_of": "2025-07-29",
+          "n": 36,
+          "brier": 0.231410017835452,
+          "auc": 0.6984126984126984
+        },
+        {
+          "train_n": 368,
+          "as_of": "2025-11-20",
+          "n": 36,
+          "brier": 0.24493844599148382,
+          "auc": 0.7333333333333333
+        },
+        {
+          "train_n": 412,
+          "as_of": "2026-04-02",
+          "n": 36,
+          "brier": 0.16559647708693964,
+          "auc": 0.7053571428571429
+        },
+        {
+          "train_n": 454,
+          "as_of": "2026-08-18",
+          "n": 37,
+          "brier": 0.20535033000597402,
+          "auc": 0.6573426573426573
+        }
+      ]
+    },
+    "family_stress": {
+      "train_n": 294,
+      "purged_n": 43,
+      "validation": {
+        "n": 102,
+        "brier": 0.1837418357670292,
+        "auc": 0.7984615384615384
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1943957657213124,
+        "auc": 0.7474074074074074
+      }
+    }
+  },
+  "original_value": {
+    "cohort": "original",
+    "terms": [
+      "size"
+    ],
+    "validation": {
+      "n": 19,
+      "rmse_log10": 0.530646089662374,
+      "median_factor": 1.9752021551622256
+    },
+    "test": {
+      "n": 20,
+      "rmse_log10": 0.9849444367750161,
+      "median_factor": 4.023381126100814
+    },
+    "walk_forward": {
+      "n": 32,
+      "rmse_log10": 0.9041729473160748,
+      "median_factor": 2.1098544074179846,
+      "folds": [
+        {
+          "train_n": 32,
+          "as_of": "2024-07-08",
+          "n": 6,
+          "rmse_log10": 0.7770122680020864,
+          "median_factor": 1.965871092912896
+        },
+        {
+          "train_n": 38,
+          "as_of": "2025-01-23",
+          "n": 6,
+          "rmse_log10": 0.7039446461327599,
+          "median_factor": 1.992777407519527
+        },
+        {
+          "train_n": 44,
+          "as_of": "2025-04-11",
+          "n": 7,
+          "rmse_log10": 0.570789184399307,
+          "median_factor": 2.177708269361253
+        },
+        {
+          "train_n": 51,
+          "as_of": "2025-09-16",
+          "n": 6,
+          "rmse_log10": 1.2623995107266444,
+          "median_factor": 4.036576283226329
+        },
+        {
+          "train_n": 57,
+          "as_of": "2026-01-26",
+          "n": 7,
+          "rmse_log10": 1.0503526632998392,
+          "median_factor": 7.33720385296192
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 1,
+          "econ_credit": 1,
+          "econ_markets": 1,
+          "econ_issuance": 1,
+          "econ_receipts": 1
+        }
+      },
+      "id": "interactions-hierarchy-odds-0",
+      "validation": {
+        "n": 102,
+        "brier": 0.18609575507920725,
+        "auc": 0.8061538461538461
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19985839277167686,
+        "auc": 0.725925925925926
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.2114951101832267,
+        "auc": 0.6301641199773628,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24960174680984093,
+            "auc": 0.6651785714285714
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.24097666416955826,
+            "auc": 0.638095238095238
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.23503104554444837,
+            "auc": 0.6603174603174603
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.14753148317381218,
+            "auc": 0.8035714285714286
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.18506867875806168,
+            "auc": 0.7482517482517482
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.1802498628305459,
+          "auc": 0.811923076923077
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.2007378498191134,
+          "auc": 0.7325925925925926
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1148600101
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 1,
+          "econ_credit": 1,
+          "econ_markets": 1,
+          "econ_issuance": 1,
+          "econ_receipts": 1
+        }
+      },
+      "id": "interactions-hierarchy-odds-1",
+      "validation": {
+        "n": 102,
+        "brier": 0.18859817586365105,
+        "auc": 0.8003846153846154
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.20025551938905586,
+        "auc": 0.7244444444444444
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.2150319516853523,
+        "auc": 0.6102150537634409,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24706527597981923,
+            "auc": 0.6651785714285714
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.2477441534896681,
+            "auc": 0.6222222222222222
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.24519834477294944,
+            "auc": 0.6
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.1537564542527665,
+            "auc": 0.7633928571428571
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.18230462241139075,
+            "auc": 0.7587412587412588
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.18233012886209682,
+          "auc": 0.8092307692307692
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.20176121690165927,
+          "auc": 0.7251851851851852
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1193635329
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 10,
+          "econ_credit": 10,
+          "econ_markets": 10,
+          "econ_issuance": 10,
+          "econ_receipts": 10
+        }
+      },
+      "id": "interactions-hierarchy-odds-2",
+      "validation": {
+        "n": 102,
+        "brier": 0.1829752245832975,
+        "auc": 0.8192307692307692
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19492379045520947,
+        "auc": 0.7333333333333333
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21127175303556558,
+        "auc": 0.631578947368421,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.2504092198108252,
+            "auc": 0.6294642857142857
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.2326481357266735,
+            "auc": 0.653968253968254
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.23359742066715683,
+            "auc": 0.707936507936508
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.150906910272131,
+            "auc": 0.8125
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.18940450233170422,
+            "auc": 0.7377622377622378
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.17834495529255234,
+          "auc": 0.818076923076923
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19599610484064472,
+          "auc": 0.7355555555555555
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1150741370
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 10,
+          "econ_credit": 10,
+          "econ_markets": 10,
+          "econ_issuance": 10,
+          "econ_receipts": 10
+        }
+      },
+      "id": "interactions-hierarchy-odds-3",
+      "validation": {
+        "n": 102,
+        "brier": 0.18706415700648696,
+        "auc": 0.8065384615384615
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1938235543586897,
+        "auc": 0.7407407407407407
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21500586686282874,
+        "auc": 0.6096491228070176,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24623922347864577,
+            "auc": 0.6383928571428571
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.23846996570345974,
+            "auc": 0.6507936507936508
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.24371546944489988,
+            "auc": 0.6349206349206349
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.15810439052996378,
+            "auc": 0.7544642857142857
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.18921665223030024,
+            "auc": 0.7377622377622378
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.18187525055461182,
+          "auc": 0.8115384615384615
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19577922165989173,
+          "auc": 0.7429629629629629
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1199733570
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 100,
+          "econ_credit": 100,
+          "econ_markets": 100,
+          "econ_issuance": 100,
+          "econ_receipts": 100
+        }
+      },
+      "id": "interactions-hierarchy-odds-4",
+      "validation": {
+        "n": 102,
+        "brier": 0.1810411844587187,
+        "auc": 0.8211538461538461
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19307027231906104,
+        "auc": 0.737037037037037
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.2119034077551644,
+        "auc": 0.634125636672326,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.2515213003084416,
+            "auc": 0.6071428571428571
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.22755964500520653,
+            "auc": 0.692063492063492
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.23291988962886126,
+            "auc": 0.7587301587301587
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.1534844598006865,
+            "auc": 0.8080357142857143
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.19451476197107298,
+            "auc": 0.7097902097902098
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.1772336159829114,
+          "auc": 0.8176923076923077
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19478678418834633,
+          "auc": 0.7414814814814815
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1153884372
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 100,
+          "econ_credit": 100,
+          "econ_markets": 100,
+          "econ_issuance": 100,
+          "econ_receipts": 100
+        }
+      },
+      "id": "interactions-hierarchy-odds-5",
+      "validation": {
+        "n": 102,
+        "brier": 0.18814959205669646,
+        "auc": 0.8015384615384615
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19129739646469793,
+        "auc": 0.7533333333333333
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21769682672738827,
+        "auc": 0.5911148839841539,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24717370667715738,
+            "auc": 0.59375
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.2323581773244706,
+            "auc": 0.6984126984126984
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.2443947870132192,
+            "auc": 0.7174603174603175
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.16376109283200116,
+            "auc": 0.7455357142857143
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.2012531388965062,
+            "auc": 0.6958041958041958
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.1832276915727513,
+          "auc": 0.8023076923076923
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19429446485098587,
+          "auc": 0.7466666666666667
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1213237429
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "growth",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 1,
+          "econ_credit": 1,
+          "econ_markets": 1,
+          "econ_issuance": 1,
+          "econ_receipts": 1,
+          "growth": 1
+        }
+      },
+      "id": "interactions-hierarchy-odds-6",
+      "validation": {
+        "n": 102,
+        "brier": 0.18572080170465402,
+        "auc": 0.8046153846153846
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1934324550937968,
+        "auc": 0.7340740740740741
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.20789699328427103,
+        "auc": 0.6380871533672892,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.2436071406648158,
+            "auc": 0.65625
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.23884697753993592,
+            "auc": 0.6253968253968254
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.23723048017728912,
+            "auc": 0.6444444444444445
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.14942535524019396,
+            "auc": 0.8035714285714286
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.17138912037980006,
+            "auc": 0.7902097902097902
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.18019153976689267,
+          "auc": 0.8103846153846154
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.194976233991664,
+          "auc": 0.7355555555555555
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1132808988
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "growth",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 1,
+          "econ_credit": 1,
+          "econ_markets": 1,
+          "econ_issuance": 1,
+          "econ_receipts": 1,
+          "growth": 1
+        }
+      },
+      "id": "interactions-hierarchy-odds-7",
+      "validation": {
+        "n": 102,
+        "brier": 0.18878042182036822,
+        "auc": 0.8007692307692308
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1944044507179488,
+        "auc": 0.7311111111111112
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.2118832255369789,
+        "auc": 0.619128466327108,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24142240653536062,
+            "auc": 0.6651785714285714
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.2461740462951303,
+            "auc": 0.5777777777777777
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.24792756208735353,
+            "auc": 0.5841269841269842
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.1554416540702933,
+            "auc": 0.7455357142857143
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.16962431726000538,
+            "auc": 0.8216783216783217
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.18262776953824392,
+          "auc": 0.8038461538461539
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19635739913133146,
+          "auc": 0.7340740740740741
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1180328529
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "growth",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 10,
+          "econ_credit": 10,
+          "econ_markets": 10,
+          "econ_issuance": 10,
+          "econ_receipts": 10,
+          "growth": 10
+        }
+      },
+      "id": "interactions-hierarchy-odds-8",
+      "validation": {
+        "n": 102,
+        "brier": 0.18237148025416502,
+        "auc": 0.8176923076923077
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19329221729868135,
+        "auc": 0.7385185185185185
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.20998274921273113,
+        "auc": 0.6380871533672892,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.248876160579878,
+            "auc": 0.625
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.23184912981963857,
+            "auc": 0.6793650793650794
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.2339529512795976,
+            "auc": 0.7015873015873015
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.15076890165848153,
+            "auc": 0.8303571428571429
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.18515622830678044,
+            "auc": 0.7587412587412588
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.17796795949215202,
+          "auc": 0.8184615384615385
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19469886321151983,
+          "auc": 0.7429629629629629
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1145437299
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "growth",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 10,
+          "econ_credit": 10,
+          "econ_markets": 10,
+          "econ_issuance": 10,
+          "econ_receipts": 10,
+          "growth": 10
+        }
+      },
+      "id": "interactions-hierarchy-odds-9",
+      "validation": {
+        "n": 102,
+        "brier": 0.18663497580335428,
+        "auc": 0.8084615384615385
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1923220755578863,
+        "auc": 0.7437037037037038
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21385091983246732,
+        "auc": 0.6162988115449916,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24480752559697797,
+            "auc": 0.625
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.2376897527558642,
+            "auc": 0.6603174603174603
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.2442291208849055,
+            "auc": 0.6349206349206349
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.15796549880707528,
+            "auc": 0.7633928571428571
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.18535427459629664,
+            "auc": 0.7762237762237763
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.18158843508614497,
+          "auc": 0.8103846153846154
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19455914602080115,
+          "auc": 0.7429629629629629
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1195256643
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "growth",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 100,
+          "econ_credit": 100,
+          "econ_markets": 100,
+          "econ_issuance": 100,
+          "econ_receipts": 100,
+          "growth": 100
+        }
+      },
+      "id": "interactions-hierarchy-odds-10",
+      "validation": {
+        "n": 102,
+        "brier": 0.18094243579665364,
+        "auc": 0.8215384615384616
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19289219840705416,
+        "auc": 0.7385185185185185
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21174249397896072,
+        "auc": 0.6342671194114318,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.2513399447935682,
+            "auc": 0.6026785714285714
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.22748050253719068,
+            "auc": 0.6984126984126984
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.232963183416738,
+            "auc": 0.7587301587301587
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.15344009966187375,
+            "auc": 0.8080357142857143
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.19398208420147464,
+            "auc": 0.7097902097902098
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.17717030170652476,
+          "auc": 0.8173076923076923
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19465186808019597,
+          "auc": 0.7414814814814815
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1153094822
+    },
+    {
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "econ_yield",
+        "econ_credit",
+        "econ_markets",
+        "econ_issuance",
+        "econ_receipts",
+        "growth",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable",
+        "term_ridge": {
+          "econ_yield": 100,
+          "econ_credit": 100,
+          "econ_markets": 100,
+          "econ_issuance": 100,
+          "econ_receipts": 100,
+          "growth": 100
+        }
+      },
+      "id": "interactions-hierarchy-odds-11",
+      "validation": {
+        "n": 102,
+        "brier": 0.18807296421107134,
+        "auc": 0.8011538461538461
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.19114122848077322,
+        "auc": 0.7548148148148148
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21756279456029742,
+        "auc": 0.5913978494623656,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24701412670546322,
+            "auc": 0.5982142857142857
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.23228543789274797,
+            "auc": 0.7015873015873015
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.24446049547352688,
+            "auc": 0.7174603174603175
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.1637154341906076,
+            "auc": 0.7366071428571429
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.20080400059376718,
+            "auc": 0.7062937062937062
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.18317253905411185,
+          "auc": 0.801923076923077
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.19417429229085725,
+          "auc": 0.7459259259259259
+        }
+      },
+      "passed": false,
+      "board_sum_usd": 1212551944
+    }
+  ]
+}

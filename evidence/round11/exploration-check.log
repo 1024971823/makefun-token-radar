@@ -1,0 +1,38 @@
+PASS odds-initial.json odds: 48 independent trials
+PASS value-initial.json value: 80 independent trials
+PASS refinement.json odds: 162 independent trials
+PASS refinement.json value: 180 independent trials
+PASS recovered checked part odds-initial.json odds
+PASS recovered checked part value-initial.json value
+PASS recovered checked part refinement.json odds
+PASS recovered checked part refinement.json value
+PASS value-groups.json value: 192 independent trials
+PASS value-final.json value: 120 independent trials
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: odds-final.json.0.validation.brier: 0.17765502300838026 != 0.17781840206955754
+    at close (file:///home/hatch/workspace/makefun/build/token-radar-01/scripts/round11-exploration-check.mjs:5:49)
+    at close (file:///home/hatch/workspace/makefun/build/token-radar-01/scripts/round11-exploration-check.mjs:5:252)
+    at file:///home/hatch/workspace/makefun/build/token-radar-01/scripts/round11-exploration-check.mjs:9:220
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+PASS recovered checked part odds-initial.json odds
+PASS recovered checked part value-initial.json value
+PASS recovered checked part refinement.json odds
+PASS recovered checked part refinement.json value
+PASS recovered checked part value-groups.json value
+PASS recovered checked part value-final.json value
+PASS odds-final.json odds: 27 independent trials
+PASS all 809 archived exploration trials independently recomputed

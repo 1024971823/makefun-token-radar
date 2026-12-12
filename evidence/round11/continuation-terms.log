@@ -1,0 +1,8 @@
+saved 20
+saved 40
+saved 60
+saved 80
+saved 100
+PASS {"id":"terms-114","kind":"odds","cohort":"noncustodial","terms":["years","growth","size","age_missing","category"],"tuning":{"ridge":0.1,"category_ridge":100,"category_mode":"exchangeable"},"validation":{"n":102,"brier":0.18575914331489082,"auc":0.8007692307692308},"test":{"n":75,"brier":0.18556112244949494,"auc":0.7777777777777778},"walk_forward":{"n":181,"brier":0.21535683123573063,"auc":0.5987549518958687,"folds":[{"train_n":278,"as_of":"2025-05-06","n":36,"brier":0.23693887748127265,"auc":0.5892857142857143},{"train_n":321,"as_of":"2025-07-29","n":36,"brier":0.23243177827529038,"auc":0.7111111111111111},{"train_n":368,"as_of":"2025-11-20","n":36,"brier":0.24935161595202102,"auc":0.692063492063492},{"train_n":412,"as_of":"2026-04-02","n":36,"brier":0.16519115392398298,"auc":0.6517857142857143},{"train_n":454,"as_of":"2026-08-18","n":37,"brier":0.19347846299715804,"auc":0.7727272727272727}]},"family_stress":{"train_n":294,"purged_n":43,"validation":{"n":102,"brier":0.18056077929806896,"auc":0.803076923076923},"test":{"n":75,"brier":0.18943854803782212,"auc":0.7681481481481481}},"passed":true,"board_sum_usd":974488718}
+saved 120
+DONE terms 126 passed 1

@@ -1,0 +1,87 @@
+cohorts {
+  original: { n: 84, cap80: 36913818.400000006 },
+  versions: { n: 85, cap80: 37905667.00000001 },
+  token_groups: { n: 85, cap80: 37905667.00000001 },
+  trim_diagnostic: { n: 76, cap80: 31945934 }
+}
+changes [
+  [ 'aave-v2', 'aave-v3' ],
+  [ 'hydration-dex', 'hydration-lending' ],
+  [ 'sushiswap', 'sushiswap-v3' ]
+]
+winners []
+best [
+  {
+    cohort: 'original',
+    terms: [ 'size', 'age_missing', 'category' ],
+    t: {
+      delta: 1000000,
+      ridge: 0.1,
+      category_ridge: 3,
+      category_mode: 'exchangeable'
+    },
+    A: [ 0.5336380681449258, 2.175353588547078 ],
+    B: [ 0.9129313093343958, 1.9492121840053747 ],
+    WF: [ 0.8841032698093831, 2.2666964483925636 ],
+    pass: false
+  },
+  {
+    cohort: 'original',
+    terms: [ 'size', 'age_missing', 'category' ],
+    t: {
+      delta: 1000000,
+      ridge: 0.1,
+      category_ridge: 3,
+      category_mode: 'exchangeable',
+      cap_quantile: 0.9
+    },
+    A: [ 0.5336380681449258, 2.175353588547078 ],
+    B: [ 0.9129313093343958, 1.9492121840053747 ],
+    WF: [ 0.886134964942022, 2.2666964483925636 ],
+    pass: false
+  },
+  {
+    cohort: 'original',
+    terms: [ 'size', 'age_missing', 'category' ],
+    t: {
+      delta: 1000000,
+      ridge: 0.1,
+      category_ridge: 3,
+      category_mode: 'exchangeable',
+      cap_quantile: 0.8
+    },
+    A: [ 0.5299404032817959, 2.131886521757617 ],
+    B: [ 0.931275798218132, 2.3418424764824883 ],
+    WF: [ 0.8956618917875481, 2.2666964483925636 ],
+    pass: false
+  },
+  {
+    cohort: 'token_groups',
+    terms: [ 'size', 'age_missing', 'category' ],
+    t: {
+      delta: 1000000,
+      ridge: 0.1,
+      category_ridge: 3,
+      category_mode: 'exchangeable'
+    },
+    A: [ 0.5347780257837811, 2.0028359791202517 ],
+    B: [ 0.9295965557126079, 1.966069476472346 ],
+    WF: [ 0.9047298510006514, 3.0515064038830597 ],
+    pass: false
+  },
+  {
+    cohort: 'token_groups',
+    terms: [ 'size', 'age_missing', 'category' ],
+    t: {
+      delta: 1000000,
+      ridge: 0.1,
+      category_ridge: 3,
+      category_mode: 'exchangeable',
+      cap_quantile: 0.9
+    },
+    A: [ 0.5347780257837811, 2.0028359791202517 ],
+    B: [ 0.9320266425516845, 2.017566872236259 ],
+    WF: [ 0.9063659992574029, 3.0515064038830597 ],
+    pass: false
+  }
+]

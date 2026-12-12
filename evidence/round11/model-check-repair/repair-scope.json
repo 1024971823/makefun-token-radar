@@ -1,0 +1,7 @@
+{
+  "changed_sources": [
+    "scripts/continuation-check.mjs"
+  ],
+  "original_close_unchanged": true,
+  "diagnostic_regeneration": false
+}

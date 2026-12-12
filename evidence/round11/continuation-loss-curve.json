@@ -1,0 +1,3927 @@
+{
+  "warning": "Adaptive reused-fold diagnostics; same-snapshot listing-order stress is not historical launch validation. Baseline is the verified Round 11 fit.",
+  "baselines": {
+    "value": {
+      "id": "verified-value",
+      "cohort": "original",
+      "terms": [
+        "size"
+      ],
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.530646089662374,
+        "median_factor": 1.9752021551622256
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9849444367750161,
+        "median_factor": 4.023381126100814
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9041729473160748,
+        "median_factor": 2.1098544074179846,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7770122680020864,
+            "median_factor": 1.965871092912896
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7039446461327599,
+            "median_factor": 1.992777407519527
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.570789184399307,
+            "median_factor": 2.177708269361253
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2623995107266444,
+            "median_factor": 4.036576283226329
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0503526632998392,
+            "median_factor": 7.33720385296192
+          }
+        ]
+      }
+    },
+    "odds": {
+      "id": "verified-odds",
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 102,
+        "brier": 0.18875501801785738,
+        "auc": 0.7984615384615384
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1912356995498795,
+        "auc": 0.7548148148148148
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21890574682178607,
+        "auc": 0.5814940577249575,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24761000254507604,
+            "auc": 0.5892857142857143
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.231410017835452,
+            "auc": 0.6984126984126984
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.24493844599148382,
+            "auc": 0.7333333333333333
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.16559647708693964,
+            "auc": 0.7053571428571429
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.20535033000597402,
+            "auc": 0.6573426573426573
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.1837418357670292,
+          "auc": 0.7984615384615384
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.1943957657213124,
+          "auc": 0.7474074074074074
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "loss-curve-0",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 0.001,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5455272539900612,
+        "median_factor": 1.7288383014058823
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9448992233336221,
+        "median_factor": 3.156294730211077
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8930112434478039,
+        "median_factor": 2.3482758010432137,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7635182038911444,
+            "median_factor": 2.053731034804344
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6503129228582589,
+            "median_factor": 1.6292497889915554
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6215104361519352,
+            "median_factor": 1.9174250435865716
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2672672672862937,
+            "median_factor": 4.057459779118593
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0102393211218044,
+            "median_factor": 7.273452994480433
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-1",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 0.001,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5362325642230894,
+        "median_factor": 1.7327693758699527
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9571696539629804,
+        "median_factor": 3.4630396782273642
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9003110970553425,
+        "median_factor": 2.206031046930049,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.776863006745718,
+            "median_factor": 1.9902833550165233
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6769614384876003,
+            "median_factor": 1.7990379412937352
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5937617771885825,
+            "median_factor": 2.0624223979824134
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2659256161739378,
+            "median_factor": 4.003339145593821
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0339858685296737,
+            "median_factor": 7.7824244711555695
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-2",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 0.001,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5326670569275224,
+        "median_factor": 1.7851033545160708
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9639288481008313,
+        "median_factor": 3.639788797706507
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9039003168113741,
+        "median_factor": 2.1627993753302786,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7840865052876781,
+            "median_factor": 1.9675443866698743
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6933398184180819,
+            "median_factor": 1.9105444478033418
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5783843796996349,
+            "median_factor": 2.1424268428844884
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2634164655828353,
+            "median_factor": 3.9675286819317823
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.045606325135684,
+            "median_factor": 7.4975317046385905
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-3",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 1,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5505290559963381,
+        "median_factor": 1.7319816286752623
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9451608258768068,
+        "median_factor": 3.0854140743470766
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8898603103678597,
+        "median_factor": 2.2038825429851467,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7434861261630807,
+            "median_factor": 2.072444722966655
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6405621895366732,
+            "median_factor": 1.5832771367341618
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6345992959673282,
+            "median_factor": 1.9822602986041689
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2655022215283522,
+            "median_factor": 4.227330508179451
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0094344647909617,
+            "median_factor": 7.606585585544685
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-4",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 1,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5407173173484288,
+        "median_factor": 1.723743361964452
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9574062850065354,
+        "median_factor": 3.380680858344791
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8968543256698389,
+        "median_factor": 2.094729420676238,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7551802298247798,
+            "median_factor": 2.021163957920608
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.667887345058796,
+            "median_factor": 1.7694325952716
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6067796537586561,
+            "median_factor": 2.0968250794108676
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2652218427361626,
+            "median_factor": 4.166675615961895
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0322591722147676,
+            "median_factor": 7.903030487722379
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-5",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 1,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5372473381637457,
+        "median_factor": 1.7537744300618567
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9639161863507937,
+        "median_factor": 3.5471203972303833
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.900290994072945,
+        "median_factor": 2.1457361758241755,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7624051159776674,
+            "median_factor": 2.004545148848445
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6845842920544052,
+            "median_factor": 1.890396568066097
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5912163136027722,
+            "median_factor": 2.2044088148842653
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2629971242333733,
+            "median_factor": 4.128392631236229
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.043314304394754,
+            "median_factor": 7.678389714386695
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-6",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 10,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5844365397149842,
+        "median_factor": 1.7102460768968302
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9498802952519388,
+        "median_factor": 2.949770546935338
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.894127657917181,
+        "median_factor": 2.4609084095862968,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7040795303924,
+            "median_factor": 2.1147321971242783
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6313064958613888,
+            "median_factor": 1.959416168328191
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6845545773761268,
+            "median_factor": 2.2464582743043766
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2747437797323582,
+            "median_factor": 5.391790692731303
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.013273783777002,
+            "median_factor": 8.28877190633165
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-7",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 10,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5719917139283874,
+        "median_factor": 1.6992168852149534
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9634688544151297,
+        "median_factor": 3.337772027690609
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9011771684352371,
+        "median_factor": 2.5084684228943774,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7168971493961653,
+            "median_factor": 2.096170236036076
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6584252884352666,
+            "median_factor": 2.104268142279485
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6594073089599093,
+            "median_factor": 2.355736178154333
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2782183467089854,
+            "median_factor": 5.181713882893325
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0320768313424449,
+            "median_factor": 8.469593631696945
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-8",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.6,
+        "ridge": 10,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5703069198561581,
+        "median_factor": 1.534207340380423
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9698162990538561,
+        "median_factor": 3.5669050692881052
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9045776478613966,
+        "median_factor": 2.6300333585202593,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7254940080538068,
+            "median_factor": 2.095789250105237
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6743310604813185,
+            "median_factor": 2.1937777506763463
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6446011747759467,
+            "median_factor": 2.2509396336981053
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2783032884826435,
+            "median_factor": 5.043283543144651
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.040949357728844,
+            "median_factor": 8.500449091905772
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-9",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 0.001,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5518275023791901,
+        "median_factor": 2.0053424111946536
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9364418485714658,
+        "median_factor": 2.88587589254981
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8924624903215705,
+        "median_factor": 2.3966193328488132,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7634333780130876,
+            "median_factor": 2.050510445832558
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6494665676117933,
+            "median_factor": 1.6673517406083946
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6270748248849705,
+            "median_factor": 1.9019934357987038
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.270652745859024,
+            "median_factor": 4.002986186088337
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0014220721515235,
+            "median_factor": 6.9209509822960555
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-10",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 0.001,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5441061891018669,
+        "median_factor": 1.779725634228172
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9502121439322676,
+        "median_factor": 3.3083307746765342
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9011126457732949,
+        "median_factor": 2.2764658808258664,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7826609523447534,
+            "median_factor": 1.9854045175578756
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6749237903526941,
+            "median_factor": 1.7990871181728811
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.598211965457957,
+            "median_factor": 2.051787078128883
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2686848639547177,
+            "median_factor": 3.963174608060865
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0290963916937559,
+            "median_factor": 7.690428349389624
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-11",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 0.001,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5426634698096545,
+        "median_factor": 1.7372735596257545
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9577938971576143,
+        "median_factor": 3.511593563433034
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.90602494382572,
+        "median_factor": 2.2352310129927857,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7922782293904744,
+            "median_factor": 1.9906332616321822
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.691891390873823,
+            "median_factor": 1.9036811415320025
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5821296660421927,
+            "median_factor": 2.1466012102212355
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2667211996722387,
+            "median_factor": 3.9453477316830834
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.044035248632716,
+            "median_factor": 7.445738013042959
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-12",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 1,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5563476944190014,
+        "median_factor": 1.9376363406496082
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.936265707481499,
+        "median_factor": 2.9100796239630946
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8890576898009056,
+        "median_factor": 2.2901564652974122,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.745801740830606,
+            "median_factor": 2.0677282290243717
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6400524573862061,
+            "median_factor": 1.627558007802067
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6402244050005933,
+            "median_factor": 1.951651119138606
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2679829484886194,
+            "median_factor": 4.161295548985523
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9987373849847724,
+            "median_factor": 7.090642515136742
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-13",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 1,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.548183264513675,
+        "median_factor": 1.7767122568646583
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9498955147226233,
+        "median_factor": 3.2482915411435758
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8977645955515678,
+        "median_factor": 2.105493091777938,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7632249026860862,
+            "median_factor": 2.0126262519936273
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6667872069790476,
+            "median_factor": 1.7769297553705061
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6108349924640629,
+            "median_factor": 2.096216672199715
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2675241192266526,
+            "median_factor": 4.115009919596203
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0265862949562086,
+            "median_factor": 7.76159148628184
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-14",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 1,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5464120603957185,
+        "median_factor": 1.6592887096194884
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9575524447977609,
+        "median_factor": 3.443688510311513
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9027254881317821,
+        "median_factor": 2.158565579877799,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7728033423001964,
+            "median_factor": 1.9938850191103106
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6840492877454637,
+            "median_factor": 1.8900950555342948
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5944692465257054,
+            "median_factor": 2.207405079861318
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2661680690424815,
+            "median_factor": 4.093844934946444
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0415297779218389,
+            "median_factor": 7.598146658403681
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-15",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 10,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5813062189802755,
+        "median_factor": 1.85213653311321
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9406995106282179,
+        "median_factor": 2.8231599189109415
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8902361533677664,
+        "median_factor": 2.3857420646565255,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7023449781629099,
+            "median_factor": 2.1117316917724636
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6313835238510944,
+            "median_factor": 1.9578699824391355
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6923561836271581,
+            "median_factor": 2.228004150098536
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.272149471258844,
+            "median_factor": 5.345698881900007
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9959465050735272,
+            "median_factor": 7.94304376676431
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-16",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 10,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5731566436043591,
+        "median_factor": 1.7183457543062803
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9541403459580976,
+        "median_factor": 3.1201113288950793
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8994850375184205,
+        "median_factor": 2.4314501543719658,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.718329500652573,
+            "median_factor": 2.091035808626825
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6576456982411183,
+            "median_factor": 2.0946230256258644
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.663331279900555,
+            "median_factor": 2.3327435449122262
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2767683462667005,
+            "median_factor": 5.124631132408571
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0238926187457584,
+            "median_factor": 8.31588023245784
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-17",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.8,
+        "ridge": 10,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5716677013949479,
+        "median_factor": 1.580157512875432
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9614058412863471,
+        "median_factor": 3.321811359041224
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9048815167541563,
+        "median_factor": 2.5945206406425205,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7286465834444193,
+            "median_factor": 2.0882804550666525
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6749372405920835,
+            "median_factor": 2.1804351046182475
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6473309269567735,
+            "median_factor": 2.2138183476802706
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2779901352310068,
+            "median_factor": 4.987311042531106
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0385654356134293,
+            "median_factor": 8.447069015750724
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-18",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 0.001,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5399287016215228,
+        "median_factor": 1.9619290197174453
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9219867566824254,
+        "median_factor": 2.362857533168586
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8915488923149388,
+        "median_factor": 2.3229376648299644,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7487210674619386,
+            "median_factor": 2.051749249643333
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6445823038165901,
+            "median_factor": 1.7439641429634067
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6590838929064303,
+            "median_factor": 1.9958591001772281
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2702081851706883,
+            "median_factor": 4.050457349394208
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9897885870671139,
+            "median_factor": 6.939049493574695
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-19",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 0.001,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5321899890691201,
+        "median_factor": 1.836854228996807
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9384046180212685,
+        "median_factor": 3.0429318965962446
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9025627950420755,
+        "median_factor": 2.1600340195736436,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7681619393115239,
+            "median_factor": 1.9892396202336333
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6763758220181585,
+            "median_factor": 1.8725514032823036
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6234404679872667,
+            "median_factor": 2.136227575377265
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2741785927734466,
+            "median_factor": 4.017138566739519
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0226403099362633,
+            "median_factor": 7.706231127335732
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-20",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 0.001,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5301945358987938,
+        "median_factor": 1.7431860748654509
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9510958473635258,
+        "median_factor": 3.420621921166059
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9095255383262415,
+        "median_factor": 2.1948110838326738,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7796274734119418,
+            "median_factor": 1.9654087454323705
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6973436901533512,
+            "median_factor": 2.0229243588222388
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6033736005751223,
+            "median_factor": 2.27331356197955
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2755709775631319,
+            "median_factor": 3.998712654760496
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0417036467034655,
+            "median_factor": 7.393822140484928
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-21",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 1,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.545213994995079,
+        "median_factor": 1.9686984995926198
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9218651689428106,
+        "median_factor": 2.509253076003913
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8888845012916814,
+        "median_factor": 2.207708703246534,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7330513709368182,
+            "median_factor": 2.0669102568137263
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6391127139397602,
+            "median_factor": 1.7061344511657455
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6687180149426873,
+            "median_factor": 2.0435589076175726
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2681491689733044,
+            "median_factor": 4.200116007429607
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9877264223523553,
+            "median_factor": 7.083470180075048
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-22",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 1,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5369362009812615,
+        "median_factor": 1.8243033430162248
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9387868740020268,
+        "median_factor": 3.0217918772080585
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8999345315064038,
+        "median_factor": 2.104878481281449,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7521093771913493,
+            "median_factor": 2.0132375839852963
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6709149321960681,
+            "median_factor": 1.8493738632758596
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6333487859484072,
+            "median_factor": 2.111163869994638
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2727721265179832,
+            "median_factor": 4.147283532121221
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0207734374360482,
+            "median_factor": 7.796804282548594
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-23",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 1,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5346110098614322,
+        "median_factor": 1.6735944611739655
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9512910714309302,
+        "median_factor": 3.3715597025422746
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9070743204311195,
+        "median_factor": 2.218715569028877,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7635265341064322,
+            "median_factor": 1.9936837891427273
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6919969683184962,
+            "median_factor": 2.006765879842547
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6133038549545166,
+            "median_factor": 2.2832393734143994
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.275001076428153,
+            "median_factor": 4.125550624734862
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0400088664173468,
+            "median_factor": 7.519607156416501
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-24",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 10,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5765874659679613,
+        "median_factor": 2.0175053380011354
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9268644875464369,
+        "median_factor": 2.569305010579853
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.888669300742691,
+        "median_factor": 2.4222728176627415,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6962062021875661,
+            "median_factor": 2.1089198080565366
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6319794736668376,
+            "median_factor": 2.0185267926611528
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.7085885516607138,
+            "median_factor": 2.249164910519403
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2728373865414986,
+            "median_factor": 5.411128015293426
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.980632377874974,
+            "median_factor": 7.6230190375965785
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-25",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 10,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5672387820067613,
+        "median_factor": 1.5554105884390446
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.94351386735397,
+        "median_factor": 2.877575834475221
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9003171038913521,
+        "median_factor": 2.4478626603399816,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7122654387016134,
+            "median_factor": 2.085488370779275
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6636872367746695,
+            "median_factor": 2.1853763044276358
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6772886379823452,
+            "median_factor": 2.3093105305503787
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2799906012734128,
+            "median_factor": 5.1886776014802525
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0149001816695429,
+            "median_factor": 8.140599489934251
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-26",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.2,
+        "ridge": 10,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5639593817623096,
+        "median_factor": 1.609657123794412
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9555194927190114,
+        "median_factor": 3.1293054308794788
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9081086852294452,
+        "median_factor": 2.6297703246973643,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7228646544591091,
+            "median_factor": 2.08188299113908
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6851428223184526,
+            "median_factor": 2.2895417916176832
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6588563913531958,
+            "median_factor": 2.1538217488838862
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2838944887894213,
+            "median_factor": 5.065151026603999
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0356838844217438,
+            "median_factor": 8.285926798033122
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-27",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 0.001,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5344850659046234,
+        "median_factor": 1.9710110466196615
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9175724104256919,
+        "median_factor": 2.2207679084111516
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8908506237674867,
+        "median_factor": 2.2739652352437103,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7402953326268835,
+            "median_factor": 2.051817891490994
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6477645102505603,
+            "median_factor": 1.8143408538357595
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6654717968271675,
+            "median_factor": 2.0526058307414705
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2722134323168737,
+            "median_factor": 4.082209256903318
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9840678948291365,
+            "median_factor": 7.0220830461701675
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-28",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 0.001,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5238816723523034,
+        "median_factor": 1.8560129048708298
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9340088127196697,
+        "median_factor": 2.8566216469585526
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9018971043262138,
+        "median_factor": 2.109775398094813,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7590234861508353,
+            "median_factor": 1.997845775454146
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6765115026028462,
+            "median_factor": 1.8815575082070415
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6315019180642437,
+            "median_factor": 2.1326300507052016
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2756622630006618,
+            "median_factor": 4.073901625521642
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.01918970757261,
+            "median_factor": 7.5268356626468975
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-29",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 0.001,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5201266486160226,
+        "median_factor": 1.7395808805784565
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9489354608014482,
+        "median_factor": 3.34798077393192
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9095049544074616,
+        "median_factor": 2.239963069805236,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7701552878554769,
+            "median_factor": 1.976162462664348
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6976004855599919,
+            "median_factor": 2.048864782985088
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6125509674462766,
+            "median_factor": 2.3061074445891343
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2776748824084811,
+            "median_factor": 4.058796330576853
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0399459678877918,
+            "median_factor": 7.379475516934337
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-30",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 1,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5380735156866926,
+        "median_factor": 2.0040369473701594
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9172874701823696,
+        "median_factor": 2.338606158307961
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8887483925497248,
+        "median_factor": 2.1790263424077825,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.726705753263563,
+            "median_factor": 2.063861896008411
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6435579334560133,
+            "median_factor": 1.7797953291240118
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6745124446503651,
+            "median_factor": 2.0992933573659016
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2703658568475908,
+            "median_factor": 4.217042641629796
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9823153732516465,
+            "median_factor": 7.1639107783613
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-31",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 1,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5275427004278427,
+        "median_factor": 1.833753556155376
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9344771744638762,
+        "median_factor": 2.9121553051778024
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9000170620052629,
+        "median_factor": 2.1182113301437293,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7448387439271055,
+            "median_factor": 2.0192194419415412
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6724943665081748,
+            "median_factor": 1.862204443278725
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6407437331090807,
+            "median_factor": 2.1113698534784238
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2751040927606874,
+            "median_factor": 4.1967068883954015
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.017670435799165,
+            "median_factor": 7.641363556586505
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-32",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 1,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5238179815323615,
+        "median_factor": 1.6800957156309266
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9494336802276203,
+        "median_factor": 3.346412407962141
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9077223158929171,
+        "median_factor": 2.2458612540154483,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7556773626624671,
+            "median_factor": 2.001835970685801
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.693707582296638,
+            "median_factor": 2.0360364897352436
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6218190094725137,
+            "median_factor": 2.2804130307986936
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.277700361232192,
+            "median_factor": 4.191389206876859
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0386338093335503,
+            "median_factor": 7.493650589538205
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-33",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 10,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5655463483568557,
+        "median_factor": 2.115481937336345
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9215321955634878,
+        "median_factor": 2.4863531573145927
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8889746643863495,
+        "median_factor": 2.462604036982828,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6931574333414813,
+            "median_factor": 2.1005323042173254
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6386662500011453,
+            "median_factor": 2.0786215058670328
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.7122600266431941,
+            "median_factor": 2.302200867140018
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.273638154705327,
+            "median_factor": 5.337125487887984
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.976475760370674,
+            "median_factor": 7.634602219770783
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-34",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 10,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.555247871244919,
+        "median_factor": 1.6342216483121415
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9409789848594391,
+        "median_factor": 2.823217708212213
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9014755406864898,
+        "median_factor": 2.48127651642698,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7083440946014841,
+            "median_factor": 2.084868465753179
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6679626634703932,
+            "median_factor": 2.252544258571981
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6820327430370086,
+            "median_factor": 2.299370094588402
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2827137161397895,
+            "median_factor": 5.228415642953549
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0134242134077227,
+            "median_factor": 8.205414236188684
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-35",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1.5,
+        "ridge": 10,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5524110983694177,
+        "median_factor": 1.6149974016458126
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9557302212921482,
+        "median_factor": 3.1168465856842293
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9101723755650838,
+        "median_factor": 2.6840856092785974,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7183369177960921,
+            "median_factor": 2.1394949363735782
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6897419846738087,
+            "median_factor": 2.3727072332024686
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6647004283688233,
+            "median_factor": 2.163343186950154
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.288122492780787,
+            "median_factor": 5.155710418714495
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0358146932750423,
+            "median_factor": 8.193783455578512
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-36",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 0.001,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5259744781890949,
+        "median_factor": 1.9904606165470384
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9165561714062954,
+        "median_factor": 2.1395798733604043
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8898666449314195,
+        "median_factor": 2.182135695218355,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7284224031395763,
+            "median_factor": 2.053354456218693
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6498458678047468,
+            "median_factor": 1.866328242010837
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6745777292430949,
+            "median_factor": 2.1205916150026987
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2741388534603564,
+            "median_factor": 4.178508254145549
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9780627259798379,
+            "median_factor": 7.085920581466936
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-37",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 0.001,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5187411628127345,
+        "median_factor": 1.8479798434153079
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9327709912241778,
+        "median_factor": 2.7194795163860497
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9012287103522926,
+        "median_factor": 2.1471058069346807,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7431701479322838,
+            "median_factor": 2.010297646171173
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6780965878796408,
+            "median_factor": 1.897792082255277
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6441896730629668,
+            "median_factor": 2.154466077605569
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2803773694261664,
+            "median_factor": 4.166406502768876
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0125682570992556,
+            "median_factor": 7.692758829348119
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-38",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 0.001,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5168568741011563,
+        "median_factor": 1.6966384053983212
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9479599991321436,
+        "median_factor": 3.3038436753582023
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9091417258781005,
+        "median_factor": 2.29004907582631,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7520655008875268,
+            "median_factor": 1.9963703875884706
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6980359591795733,
+            "median_factor": 2.075811163353939
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.62748282986909,
+            "median_factor": 2.32828308144098
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2838691183135107,
+            "median_factor": 4.18566610110883
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0341342127339128,
+            "median_factor": 7.8134708593083975
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-39",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 1,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5294883950331298,
+        "median_factor": 2.020977635428094
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.916174360171154,
+        "median_factor": 2.2469282190524753
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8885274944667085,
+        "median_factor": 2.209369514116776,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7178849240906744,
+            "median_factor": 2.0639641921267082
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6468247624058797,
+            "median_factor": 1.8330371950967081
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6823414020380626,
+            "median_factor": 2.161760432886604
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.27299413283148,
+            "median_factor": 4.303226899337683
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.976783083733062,
+            "median_factor": 7.166325116043618
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-40",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 1,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5221061877166382,
+        "median_factor": 1.811660076623218
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9331071609859141,
+        "median_factor": 2.803729555624237
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.900215423445068,
+        "median_factor": 2.216112483085943,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7323461054495417,
+            "median_factor": 2.0280316907503533
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6754356062534336,
+            "median_factor": 1.8811200383243765
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6522033210630656,
+            "median_factor": 2.135843504348533
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2803169674337935,
+            "median_factor": 4.282172964275882
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.011667081791443,
+            "median_factor": 7.748508083057185
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-41",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 1,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5200866380414115,
+        "median_factor": 1.676380286391616
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9484551674950688,
+        "median_factor": 3.2882603519308784
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9083620227598332,
+        "median_factor": 2.3255258969082444,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7412030291406543,
+            "median_factor": 2.0176456130758926
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6956545400504149,
+            "median_factor": 2.064458997197998
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6356134433443112,
+            "median_factor": 2.3055766475551427
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2844703179777235,
+            "median_factor": 4.6006811117223245
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0334942056261434,
+            "median_factor": 7.906853803490415
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-42",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 10,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5555390314575157,
+        "median_factor": 2.1418584831171894
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9195463831459723,
+        "median_factor": 2.5035885525380555
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8899826600356254,
+        "median_factor": 2.4907176508891076,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6904272338499814,
+            "median_factor": 2.0961071724566485
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6431005379588124,
+            "median_factor": 2.1229281777611715
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.7158900710000069,
+            "median_factor": 2.3460932466323943
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2778645927437515,
+            "median_factor": 5.4069894644355765
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9724406894612587,
+            "median_factor": 7.47263356257173
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-43",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 10,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5475166394641267,
+        "median_factor": 1.6629498415267376
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9391522178722135,
+        "median_factor": 2.8313866506967025
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9034017250054788,
+        "median_factor": 2.5662221289734757,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7030961046278154,
+            "median_factor": 2.154190782852359
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.672943629259945,
+            "median_factor": 2.3349597427754474
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6888585683469512,
+            "median_factor": 2.2692252877813175
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.289373471806104,
+            "median_factor": 5.348709877706443
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0097057211786893,
+            "median_factor": 8.081951916120229
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-44",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 3,
+        "ridge": 10,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5450390463254499,
+        "median_factor": 1.6307875928874243
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9552629645937957,
+        "median_factor": 3.123444636450968
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9128785128950914,
+        "median_factor": 2.7938588090202057,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7115571566006055,
+            "median_factor": 2.235161047363247
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6942497459656899,
+            "median_factor": 2.4765516499708067
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6737861798949527,
+            "median_factor": 2.2043769152414345
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2965186243843476,
+            "median_factor": 5.317171881200872
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0332786916762318,
+            "median_factor": 8.414370698841196
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-45",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 0.001,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5259744781890949,
+        "median_factor": 1.9904606165470384
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9165561714062954,
+        "median_factor": 2.1395798733604043
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8898666449314195,
+        "median_factor": 2.182135695218355,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7284224031395763,
+            "median_factor": 2.053354456218693
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6498458678047468,
+            "median_factor": 1.866328242010837
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6745777292430949,
+            "median_factor": 2.1205916150026987
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2741388534603564,
+            "median_factor": 4.178508254145549
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9780627259798379,
+            "median_factor": 7.085920581466936
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-46",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 0.001,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5187411628127345,
+        "median_factor": 1.8479798434153079
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9327709912241778,
+        "median_factor": 2.7194795163860497
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9012287103522926,
+        "median_factor": 2.1471058069346807,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7431701479322838,
+            "median_factor": 2.010297646171173
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6780965878796408,
+            "median_factor": 1.897792082255277
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6441896730629668,
+            "median_factor": 2.154466077605569
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2803773694261664,
+            "median_factor": 4.166406502768876
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0125682570992556,
+            "median_factor": 7.692758829348119
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-47",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 0.001,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5168568741011563,
+        "median_factor": 1.6966384053983212
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9479599991321436,
+        "median_factor": 3.3038436753582023
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9091417258781005,
+        "median_factor": 2.29004907582631,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7520655008875268,
+            "median_factor": 1.9963703875884706
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6980359591795733,
+            "median_factor": 2.075811163353939
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.62748282986909,
+            "median_factor": 2.32828308144098
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2838691183135107,
+            "median_factor": 4.18566610110883
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0341342127339128,
+            "median_factor": 7.8134708593083975
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-48",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5294883950331298,
+        "median_factor": 2.020977635428094
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.916174360171154,
+        "median_factor": 2.2469282190524753
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8885274944667085,
+        "median_factor": 2.209369514116776,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7178849240906744,
+            "median_factor": 2.0639641921267082
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6468247624058797,
+            "median_factor": 1.8330371950967081
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6823414020380626,
+            "median_factor": 2.161760432886604
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.27299413283148,
+            "median_factor": 4.303226899337683
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.976783083733062,
+            "median_factor": 7.166325116043618
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-49",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5221061877166382,
+        "median_factor": 1.811660076623218
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9331071609859141,
+        "median_factor": 2.803729555624237
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.900215423445068,
+        "median_factor": 2.216112483085943,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7323461054495417,
+            "median_factor": 2.0280316907503533
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6754356062534336,
+            "median_factor": 1.8811200383243765
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6522033210630656,
+            "median_factor": 2.135843504348533
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2803169674337935,
+            "median_factor": 4.282172964275882
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.011667081791443,
+            "median_factor": 7.748508083057185
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-50",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5200866380414115,
+        "median_factor": 1.676380286391616
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9484551674950688,
+        "median_factor": 3.2882603519308784
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9083620227598332,
+        "median_factor": 2.3255258969082444,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7412030291406543,
+            "median_factor": 2.0176456130758926
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6956545400504149,
+            "median_factor": 2.064458997197998
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6356134433443112,
+            "median_factor": 2.3055766475551427
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2844703179777235,
+            "median_factor": 4.6006811117223245
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0334942056261434,
+            "median_factor": 7.906853803490415
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-51",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 10,
+        "category_ridge": 5,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5555390314575157,
+        "median_factor": 2.1418584831171894
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9195463831459723,
+        "median_factor": 2.5035885525380555
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8899826600356254,
+        "median_factor": 2.4907176508891076,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6904272338499814,
+            "median_factor": 2.0961071724566485
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6431005379588124,
+            "median_factor": 2.1229281777611715
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.7158900710000069,
+            "median_factor": 2.3460932466323943
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2778645927437515,
+            "median_factor": 5.4069894644355765
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9724406894612587,
+            "median_factor": 7.47263356257173
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-52",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 10,
+        "category_ridge": 15,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5475166394641267,
+        "median_factor": 1.6629498415267376
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9391522178722135,
+        "median_factor": 2.8313866506967025
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9034017250054788,
+        "median_factor": 2.5662221289734757,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7030961046278154,
+            "median_factor": 2.154190782852359
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.672943629259945,
+            "median_factor": 2.3349597427754474
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6888585683469512,
+            "median_factor": 2.2692252877813175
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.289373471806104,
+            "median_factor": 5.348709877706443
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0097057211786893,
+            "median_factor": 8.081951916120229
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "loss-curve-53",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 10,
+        "category_ridge": 50,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5450390463254499,
+        "median_factor": 1.6307875928874243
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9552629645937957,
+        "median_factor": 3.123444636450968
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9128785128950914,
+        "median_factor": 2.7938588090202057,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7115571566006055,
+            "median_factor": 2.235161047363247
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6942497459656899,
+            "median_factor": 2.4765516499708067
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6737861798949527,
+            "median_factor": 2.2043769152414345
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2965186243843476,
+            "median_factor": 5.317171881200872
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0332786916762318,
+            "median_factor": 8.414370698841196
+          }
+        ]
+      },
+      "passed": false
+    }
+  ]
+}

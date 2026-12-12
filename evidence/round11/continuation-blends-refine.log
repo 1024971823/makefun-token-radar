@@ -1,0 +1,23 @@
+DONE 30 survivors [
+  {
+    components: [ 'robust', 'growth-10' ],
+    weight: 0.8,
+    validation: {
+      n: 19,
+      rmse_log10: 0.5199437984472847,
+      median_factor: 1.8222357827510616
+    },
+    test: {
+      n: 20,
+      rmse_log10: 0.9393696262254159,
+      median_factor: 2.7427697312586985
+    },
+    walk_forward: {
+      n: 32,
+      rmse_log10: 0.9010743436020862,
+      median_factor: 2.097022227513226
+    },
+    passed: true,
+    board_sum_usd: 1219536605
+  }
+]
