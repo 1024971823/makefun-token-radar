@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const root=resolve('.'),out=join(root,'out'),evidence=join(root,'evidence/round9'),profile=join(evidence,'.browser-profile'),board=JSON.parse(readFileSync(join(out,'board.json'))).rows;
+const root=resolve('.'),out=join(root,'out'),evidence=join(root,'evidence/round10'),profile=join(evidence,'.browser-profile'),board=JSON.parse(readFileSync(join(out,'board.json'))).rows;
 const executable=['/opt/meta-chromium/chrome','/usr/bin/chromium','/usr/bin/google-chrome'].find(existsSync);assert(executable,'Chromium executable unavailable');
 mkdirSync(evidence,{recursive:true});
 const policy='/var/lib/hatch-browser/rootfs-base/usr/share/hatch/chromium/webgl-allowed-domains.txt',policyArgs=executable==='/opt/meta-chromium/chrome'&&existsSync(policy)?['--hatch-webgl-allowed-domains-file='+policy,'--hatch-webgl-allowed-domains-sha256='+createHash('sha256').update(readFileSync(policy)).digest('hex')]:[];
@@ -37,7 +37,7 @@ try{
  const expected=board.filter(r=>r.category==='Risk Curators'&&r.chains.includes('Base')&&ranksWatch(r.slug));
  function ranksWatch(slug){const raw=JSON.parse(readFileSync('/home/hatch/workspace/makefun/kit/token-radar-01-kit/input/snapshot.json'));return raw.watchlist.includes(slug);}
  assert(expected.length);assert.deepEqual(await evaluate("[...document.querySelectorAll('.board-table tbody tr')].map(r=>({slug:r.dataset.detail,rank:+r.dataset.rank}))"),expected.map(r=>({slug:r.slug,rank:r.rank})));pass('sorting both directions, search/empty/reset and combined filters preserving global ranks');
- await evaluate("document.querySelector('[data-reset]').click();document.querySelector('[data-verdict=\"Farm now\"]').click();true");assert.equal(await evaluate("document.querySelectorAll('.board-table tbody tr').length"),55);
+ await evaluate("document.querySelector('[data-reset]').click();document.querySelector('[data-verdict=\"Farm now\"]').click();true");assert.equal(await evaluate("document.querySelectorAll('.board-table tbody tr').length"),JSON.parse(readFileSync(join(evidence,'independent-check.json'))).farm_now);
  assert(await evaluate("(()=>{const a=window.RADAR_UI.sorted(window.RADAR_UI.filtered());return a.every((r,i)=>!i||window.RADAR_UI.economics(a[i-1]).perHour>=window.RADAR_UI.economics(r).perHour);})()"));
  await evaluate("for(const [id,v] of [['capital','3000'],['share','.1'],['horizon','112']]){const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}true");
  assert.deepEqual(await evaluate("({cap:window.RADAR_UI.state.capital,share:window.RADAR_UI.state.share,horizon:window.RADAR_UI.state.horizon})"),{cap:3000,share:.1,horizon:112});

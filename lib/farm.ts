@@ -3,7 +3,7 @@ import { workflowFor } from './legacy-v13.ts';
 import type { SnapshotProtocol } from './legacy-v13.ts';
 export const FARM={capital_usd:10000,drop_share:.075,horizon_days:84,tbill_rate:.04,hourly_hurdle:25};
 export function planFor(p:SnapshotProtocol){
-  const w=workflowFor(p),chain=p.chains[0]||'primary chain',fee=chain==='Ethereum'?4:chain==='Bitcoin'?2:1;
+  const uncertain=['Privacy','Options Vault'].includes(p.category||''),w=uncertain?{label:'Product review',check:'product mechanics, exposure limits, eligibility and complete entry/exit calls',enter:'keep principal uncommitted until the documented product, exposure limits and complete wallet-call budget are verified; this snapshot cannot establish a deployable route',use:'review the documented lifecycle without a transaction; do not assume a redeemable yield position',monitor:'product documentation, eligibility and withdrawal requirements',exit:'close only a verified existing position using its documented route; otherwise keep principal uncommitted',gated:true}:workflowFor(p),chain=p.chains[0]||'primary chain',fee=chain==='Ethereum'?4:chain==='Bitcoin'?2:1;
   const mint=w.label==='Collateralized mint',setup=mint?3:w.label==='Liquidity test'?3:2,probe=mint?3:1,exit=mint?5:['Liquidity test','Stake and exit test','Bounded trading test'].includes(w.label)?3:2;
   const capital=FARM.capital_usd,days=FARM.horizon_days,product=w.label==='Coverage review'?10:2;
   const expand=(s:string)=>s.replaceAll('$40',`$${capital.toLocaleString('en-US')}`).replaceAll('$8',`$${Math.floor(capital*.2).toLocaleString('en-US')}`).replaceAll('$20 of each',`$${(capital/2).toLocaleString('en-US')} of each`);

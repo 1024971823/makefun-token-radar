@@ -1,23 +1,23 @@
 {
-  "model_version": "radar-v2.0-huber-odds",
+  "model_version": "radar-v2.2-validated-clock",
   "engine": "Chrome/159.0.8154.58",
   "viewport": {
     "width": 1440,
     "height": 1200
   },
   "inputs": {
-    "board.json": "f51e5984e1d0d2e99bbbdc89d24adc705c551b69dd22b0341797d009b20bc19d",
-    "data.js": "a5245b334e989e97bd0620d86966954572ec56a2c11734a7bec25430aaac3204",
+    "board.json": "e4169d721fcd0050cd0eb5787baa31279a3376b307a1d3f905a4bb5834d32b60",
+    "data.js": "5d76275b145e8cb7decdf1500c30e859897392c2f52d900fa2b77c65be615cac",
     "dashboard/app.css": "b0c793f24e8debff5ec2d9f09721cc3e176de69c398d5df63efd31b8043fed48",
-    "dashboard/app.js": "220f7eb427924e774b2ade2afbdfb378e3dbc77f1646db174a4931ecf8c3e01f",
-    "dashboard/detail.js": "d7b9e9da36685c894e4f65eb72c82d13029825fc82a2178de47c861fc6694e24",
+    "dashboard/app.js": "02806802685b21e0dc333dcf2d5f2b91a1aff98c7cb675111e913e4ff9d92421",
+    "dashboard/detail.js": "dfa104af3fe4f722506693f0883ce4c3a2750b0e81d1f8b4ba7b0b0e4d2aabc9",
     "dashboard/index.html": "82c095881edfdd5d2e9f71b371f553cd5bbbcfc313b61acfdce0535c1f5d906e",
-    "dashboard/model-audit.js": "0dbd8b757310089983bc1606359d923052d12916d6947976f5cc2fc98652ca32"
+    "dashboard/model-audit.js": "9a578c597d385010a5a69d91fe5cc34e82d9759a11b4c8599a94819a9dcc0ed2"
   },
   "images": {
-    "01-board.png": "6c409c26e83b6183ddb6bffb51fbd98f92b33504973462f7d9e504265595d3e7",
-    "02-detail-rank-1.png": "3520258312157e1feb92dd123e9638406034dc2006676c74d83bd0809f35073a",
-    "03-filtered.png": "c54110e2a8a213ed9a1bfe91f6c168fc4c0f46e9286a5fcb97b10d11bce55876"
+    "01-board.png": "9f0805350b84c19560deee4b7cce0edc1cf88199dd455c65bc49228394417db1",
+    "02-detail-rank-1.png": "b442410cd0b38b7ebd24f9c52f75efc4281041eba21adba43948806a0a99125a",
+    "03-filtered.png": "a2c605afeb408dae65568547a83e0ce3561c71b81ea73e9bbb4c838bf8b0cc3a"
   },
   "views": [
     {
@@ -34,9 +34,9 @@
     {
       "name": "02-detail-rank-1.png",
       "view": "detail",
-      "hash": "#/detail/veda",
+      "hash": "#/detail/steakhouse-financial",
       "checks": [
-        "Rank 1 Veda opened through the board",
+        "Rank 1 Steakhouse Financial opened through the board",
         "Exact implied value matches board.json",
         "Eight-step farm plan renders",
         "No horizontal page overflow"
