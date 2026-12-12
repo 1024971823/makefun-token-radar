@@ -1,0 +1,55 @@
+{
+  "completed_at": "2026-12-12T00:45:51.410Z",
+  "status": "可提交保底版",
+  "root_cause": "Replay bug: odds.nonstable reused value issuer exclusions and erroneously removed RWA. Archive and generator correctly retain RWA.",
+  "fix": "Use stable exclusions for odds.nonstable, keep issuer exclusions for value cohorts, and strictly verify archived odds cohort counts before trial replay.",
+  "archive_brier": 0.1915596720972159,
+  "incorrect_replay_brier": 0.19513298296693968,
+  "correct_replay_brier": 0.1915596720972159,
+  "cohort_rows_restored": 33,
+  "training_rows_restored": 19,
+  "original_assertions_and_tolerance_unchanged": true,
+  "diagnostic_archives_unchanged": true,
+  "production_artifacts_unchanged": true,
+  "production_sum_usd": 1219536605,
+  "rows": 198,
+  "rank1": {
+    "name": "Steakhouse Financial",
+    "implied_value_usd": 64490718
+  },
+  "continuation_trials": 1827,
+  "artifact_count": 11,
+  "dashboard_bytes": 63443,
+  "dashboard_limit_bytes": 64000,
+  "gates": {
+    "check": {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:45:12.199Z"
+    },
+    "model-check": {
+      "command": "node scripts/model-check.mjs",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:45:30.249Z"
+    },
+    "determinism": {
+      "command": "node scripts/determinism-check.mjs",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:44:49.437Z"
+    }
+  },
+  "scope": {
+    "checked_at": "2026-12-12T00:45:34.583Z",
+    "changed_sources": [
+      "scripts/continuation-check.mjs"
+    ],
+    "all_11_production_artifacts_identical_to_before": true,
+    "all_archived_diagnostics_identical_to_before": true,
+    "protected_files_identical_to_before": true,
+    "continuation_trials": 1827,
+    "dashboard_bytes": 63443
+  },
+  "status_file": "ROUND11-STATUS.md",
+  "status_sha256": "9f3ecb06e04b6fa8bd08cb17dcb720cc969e48a3cbf0b613528b54fb5be683d6",
+  "final_scope_verified_at": "2026-12-12T00:46:32.820Z"
+}

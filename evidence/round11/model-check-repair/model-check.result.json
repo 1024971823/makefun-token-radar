@@ -1,0 +1,5 @@
+{
+  "command": "node scripts/model-check.mjs",
+  "exit_code": 0,
+  "finished_at": "2026-12-12T00:45:30.249Z"
+}

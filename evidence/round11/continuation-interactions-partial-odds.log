@@ -1,0 +1,457 @@
+PASS interactions-partial-odds-0 1031792614
+PASS interactions-partial-odds-1 1047253389
+PASS interactions-partial-odds-2 1098730369
+PASS interactions-partial-odds-3 1117319348
+PASS interactions-partial-odds-5 1197873287
+PASS interactions-partial-odds-18 1011991593
+PASS interactions-partial-odds-19 1022003624
+PASS interactions-partial-odds-20 1082164762
+PASS interactions-partial-odds-21 1095185507
+PASS interactions-partial-odds-23 1190566239
+PASS interactions-partial-odds-24 1013811914
+PASS interactions-partial-odds-25 1030088214
+PASS interactions-partial-odds-26 1093266648
+PASS interactions-partial-odds-27 1112149806
+PASS interactions-partial-odds-29 1197167006
+DONE odds 30 [
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-0',
+    validation: { n: 102, brier: 0.1656467577535795, auc: 0.8473076923076923 },
+    test: { n: 75, brier: 0.1787792862506061, auc: 0.7933333333333333 },
+    walk_forward: {
+      n: 181,
+      brier: 0.18153504033170512,
+      auc: 0.7134974533106961,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1031792614
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-1',
+    validation: { n: 102, brier: 0.1679443876666133, auc: 0.8369230769230769 },
+    test: { n: 75, brier: 0.17828455921675168, auc: 0.794074074074074 },
+    walk_forward: {
+      n: 181,
+      brier: 0.1829283864117938,
+      auc: 0.6989247311827957,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1047253389
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-2',
+    validation: { n: 102, brier: 0.17266684471180382, auc: 0.8411538461538461 },
+    test: { n: 75, brier: 0.18174801745421246, auc: 0.7725925925925926 },
+    walk_forward: {
+      n: 181,
+      brier: 0.1971038120582893,
+      auc: 0.6946802490096208,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1098730369
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-3',
+    validation: { n: 102, brier: 0.17531095376021796, auc: 0.8319230769230769 },
+    test: { n: 75, brier: 0.18122898267595866, auc: 0.7837037037037037 },
+    walk_forward: {
+      n: 181,
+      brier: 0.19908432331994266,
+      auc: 0.6772778720996039,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1117319348
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-5',
+    validation: { n: 102, brier: 0.18600742918142357, auc: 0.806923076923077 },
+    test: { n: 75, brier: 0.18889820690138903, auc: 0.7622222222222222 },
+    walk_forward: {
+      n: 181,
+      brier: 0.21535182817538742,
+      auc: 0.6035653650254669,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1197873287
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'family',
+      'yield_family',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-18',
+    validation: { n: 102, brier: 0.16743318782103284, auc: 0.8426923076923077 },
+    test: { n: 75, brier: 0.17936324747562835, auc: 0.7903703703703704 },
+    walk_forward: {
+      n: 181,
+      brier: 0.18025602521595185,
+      auc: 0.7239671760045274,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1011991593
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'family',
+      'yield_family',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-19',
+    validation: { n: 102, brier: 0.1690907109890228, auc: 0.8369230769230769 },
+    test: { n: 75, brier: 0.17864707790011816, auc: 0.7933333333333333 },
+    walk_forward: {
+      n: 181,
+      brier: 0.18120965055757787,
+      auc: 0.7136389360498019,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1022003624
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'family',
+      'yield_family',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-20',
+    validation: { n: 102, brier: 0.17351561156252487, auc: 0.8392307692307692 },
+    test: { n: 75, brier: 0.18209278928987552, auc: 0.7725925925925926 },
+    walk_forward: {
+      n: 181,
+      brier: 0.1958382207873264,
+      auc: 0.7041595925297114,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1082164762
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'family',
+      'yield_family',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-21',
+    validation: { n: 102, brier: 0.17563131792888403, auc: 0.8311538461538461 },
+    test: { n: 75, brier: 0.18135771928675642, auc: 0.782962962962963 },
+    walk_forward: {
+      n: 181,
+      brier: 0.19729068503664005,
+      auc: 0.69368986983588,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1095185507
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [
+      'years',
+      'size',
+      'age_missing',
+      'family',
+      'yield_family',
+      'category'
+    ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-23',
+    validation: { n: 102, brier: 0.18595470631625052, auc: 0.806923076923077 },
+    test: { n: 75, brier: 0.1888735497045453, auc: 0.7622222222222222 },
+    walk_forward: {
+      n: 181,
+      brier: 0.2146445715556295,
+      auc: 0.6093661573288058,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1190566239
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'growth', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-24',
+    validation: { n: 102, brier: 0.1633259257274221, auc: 0.8469230769230769 },
+    test: { n: 75, brier: 0.17468961942547853, auc: 0.8059259259259259 },
+    walk_forward: {
+      n: 181,
+      brier: 0.1781718589365798,
+      auc: 0.7439162422184493,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1013811914
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'growth', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-25',
+    validation: { n: 102, brier: 0.16578153962080963, auc: 0.8419230769230769 },
+    test: { n: 75, brier: 0.17438917618471073, auc: 0.8125925925925926 },
+    walk_forward: {
+      n: 181,
+      brier: 0.17978393466665463,
+      auc: 0.7296264855687606,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1030088214
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'growth', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 30,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-26',
+    validation: { n: 102, brier: 0.17205206728639943, auc: 0.838076923076923 },
+    test: { n: 75, brier: 0.18055077762791893, auc: 0.78 },
+    walk_forward: {
+      n: 181,
+      brier: 0.19616807567119063,
+      auc: 0.7050084889643463,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1093266648
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'growth', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-27',
+    validation: { n: 102, brier: 0.17476219290153885, auc: 0.8323076923076923 },
+    test: { n: 75, brier: 0.1800920037293045, auc: 0.7859259259259259 },
+    walk_forward: {
+      n: 181,
+      brier: 0.19822877931892646,
+      auc: 0.6870401810979061,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1112149806
+  },
+  {
+    cohort: 'noncustodial',
+    terms: [ 'years', 'size', 'age_missing', 'family', 'growth', 'category' ],
+    tuning: {
+      ridge: 1,
+      category_ridge: 100,
+      category_mode: 'exchangeable',
+      term_ridge: [Object]
+    },
+    id: 'interactions-partial-odds-29',
+    validation: { n: 102, brier: 0.1859311526365189, auc: 0.8065384615384615 },
+    test: { n: 75, brier: 0.18875066635785853, auc: 0.7637037037037037 },
+    walk_forward: {
+      n: 181,
+      brier: 0.2152279494300677,
+      auc: 0.6048387096774194,
+      folds: [Array]
+    },
+    family_stress: {
+      train_n: 294,
+      purged_n: 43,
+      validation: [Object],
+      test: [Object]
+    },
+    passed: true,
+    board_sum_usd: 1197167006
+  }
+]

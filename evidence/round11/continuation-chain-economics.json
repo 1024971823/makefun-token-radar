@@ -1,0 +1,3999 @@
+{
+  "warning": "Adaptive reused-fold diagnostics; same-snapshot listing-order stress is not historical launch validation. Baseline is the verified Round 11 fit.",
+  "baselines": {
+    "value": {
+      "id": "verified-value",
+      "cohort": "original",
+      "terms": [
+        "size"
+      ],
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.530646089662374,
+        "median_factor": 1.9752021551622256
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9849444367750161,
+        "median_factor": 4.023381126100814
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9041729473160748,
+        "median_factor": 2.1098544074179846,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7770122680020864,
+            "median_factor": 1.965871092912896
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7039446461327599,
+            "median_factor": 1.992777407519527
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.570789184399307,
+            "median_factor": 2.177708269361253
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2623995107266444,
+            "median_factor": 4.036576283226329
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0503526632998392,
+            "median_factor": 7.33720385296192
+          }
+        ]
+      }
+    },
+    "odds": {
+      "id": "verified-odds",
+      "cohort": "noncustodial",
+      "terms": [
+        "years",
+        "size",
+        "age_missing",
+        "category"
+      ],
+      "tuning": {
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 102,
+        "brier": 0.18875501801785738,
+        "auc": 0.7984615384615384
+      },
+      "test": {
+        "n": 75,
+        "brier": 0.1912356995498795,
+        "auc": 0.7548148148148148
+      },
+      "walk_forward": {
+        "n": 181,
+        "brier": 0.21890574682178607,
+        "auc": 0.5814940577249575,
+        "folds": [
+          {
+            "train_n": 278,
+            "as_of": "2025-05-06",
+            "n": 36,
+            "brier": 0.24761000254507604,
+            "auc": 0.5892857142857143
+          },
+          {
+            "train_n": 321,
+            "as_of": "2025-07-29",
+            "n": 36,
+            "brier": 0.231410017835452,
+            "auc": 0.6984126984126984
+          },
+          {
+            "train_n": 368,
+            "as_of": "2025-11-20",
+            "n": 36,
+            "brier": 0.24493844599148382,
+            "auc": 0.7333333333333333
+          },
+          {
+            "train_n": 412,
+            "as_of": "2026-04-02",
+            "n": 36,
+            "brier": 0.16559647708693964,
+            "auc": 0.7053571428571429
+          },
+          {
+            "train_n": 454,
+            "as_of": "2026-08-18",
+            "n": 37,
+            "brier": 0.20535033000597402,
+            "auc": 0.6573426573426573
+          }
+        ]
+      },
+      "family_stress": {
+        "train_n": 294,
+        "purged_n": 43,
+        "validation": {
+          "n": 102,
+          "brier": 0.1837418357670292,
+          "auc": 0.7984615384615384
+        },
+        "test": {
+          "n": 75,
+          "brier": 0.1943957657213124,
+          "auc": 0.7474074074074074
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "chain-economics-0",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.554148357240844,
+        "median_factor": 1.8419828038883745
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.958476588092435,
+        "median_factor": 2.6409447391384613
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8930354199147346,
+        "median_factor": 2.2726643960016917,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8248279695530455,
+            "median_factor": 2.22052391827217
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6779645976927315,
+            "median_factor": 1.5590011740526426
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5809263937585053,
+            "median_factor": 1.6871188489460438
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2514236517146229,
+            "median_factor": 5.390976283199865
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9944010435175653,
+            "median_factor": 5.4996398900788845
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-1",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5454005150703378,
+        "median_factor": 1.9275237141736694
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.963935346250207,
+        "median_factor": 2.719225729099411
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.895254268330398,
+        "median_factor": 2.374452591040541,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8387844125799849,
+            "median_factor": 2.3148247204606114
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6982813937971053,
+            "median_factor": 1.6220738131125831
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5512090059768116,
+            "median_factor": 1.5570973953087228
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2451013999704743,
+            "median_factor": 5.3712131854115155
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0051257795803465,
+            "median_factor": 5.744435818784661
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-2",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5418989763537017,
+        "median_factor": 1.9659047711198245
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9663245122096741,
+        "median_factor": 2.78112774114452
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8962991784626196,
+        "median_factor": 2.41622249760372,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8451042043093847,
+            "median_factor": 2.3565898552696063
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7077692931777047,
+            "median_factor": 1.6589327830571123
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5383990669165333,
+            "median_factor": 1.5556818586953536
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2418306464040816,
+            "median_factor": 5.354915609373684
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0095589567502181,
+            "median_factor": 5.8848432733706115
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-3",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5404640273480416,
+        "median_factor": 1.6079155021048603
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9387741987892488,
+        "median_factor": 2.6974959522769786
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8924034721585977,
+        "median_factor": 2.2042856485259845,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.805275571576135,
+            "median_factor": 2.0899500253902716
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6681915763769811,
+            "median_factor": 1.5873236383548106
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6132792565311053,
+            "median_factor": 1.8633936754973845
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2564868220422059,
+            "median_factor": 4.994212310187779
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9862815683970909,
+            "median_factor": 5.817860194010718
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-4",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5384875738014678,
+        "median_factor": 1.7122936649582037
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.948610547210892,
+        "median_factor": 2.8787031774588554
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8985961307779493,
+        "median_factor": 2.345073337522255,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8204940470469543,
+            "median_factor": 2.1791828614100277
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6933794947061993,
+            "median_factor": 1.7331071072335644
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5831401955727528,
+            "median_factor": 1.7168220297416683
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2547517189486421,
+            "median_factor": 4.9474867242475495
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0063021343643934,
+            "median_factor": 6.107657395379865
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-5",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5386227216392113,
+        "median_factor": 1.8012062533710675
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9538619497692488,
+        "median_factor": 2.974764949211577
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9019315152264812,
+        "median_factor": 2.441682640673769,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.828086852980634,
+            "median_factor": 2.2227018401698184
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7062932940591818,
+            "median_factor": 1.8341976350181166
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5705130433146958,
+            "median_factor": 1.8184096295955776
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2533499183141843,
+            "median_factor": 4.92184533296071
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.015606385130938,
+            "median_factor": 6.291876495425118
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-6",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5212079723027477,
+        "median_factor": 1.5361460462494552
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9273864210954402,
+        "median_factor": 2.5128544360688467
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8912572521964452,
+        "median_factor": 2.3973876119175044,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7711373368350595,
+            "median_factor": 2.13755891421791
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.670220012746145,
+            "median_factor": 1.8421350974091868
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6474888576752862,
+            "median_factor": 1.9968913529701555
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.265964296541854,
+            "median_factor": 4.8734268108870005
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9713827680227956,
+            "median_factor": 5.676046232247098
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-7",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5200562840763183,
+        "median_factor": 1.6829350797778062
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9431674127112789,
+        "median_factor": 2.6777101385070323
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9004244982211934,
+        "median_factor": 2.4429078273806506,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7827939376929088,
+            "median_factor": 2.24773410522817
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6952445652181163,
+            "median_factor": 1.9450747602305882
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6250963695256336,
+            "median_factor": 1.9666915004814416
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2700499281136044,
+            "median_factor": 4.830481741434108
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9967296180157467,
+            "median_factor": 5.952690802126446
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-8",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5208799115228328,
+        "median_factor": 1.7923541149116227
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9528439294928385,
+        "median_factor": 2.8567138337733513
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9055508488315114,
+        "median_factor": 2.5303702861671415,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7887198557687187,
+            "median_factor": 2.302405414059404
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7085528982465952,
+            "median_factor": 2.016960311020115
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6158186538499288,
+            "median_factor": 2.1039480922240923
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2719828869322443,
+            "median_factor": 4.80720098071739
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0095038712400484,
+            "median_factor": 6.0858399053676475
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-9",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.575176445827419,
+        "median_factor": 1.5521161508921042
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9337182110876242,
+        "median_factor": 2.9000387074605536
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8831203976192927,
+        "median_factor": 2.1903640483140316,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6802198906892918,
+            "median_factor": 2.042483178020502
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7195852510656573,
+            "median_factor": 2.502476834082097
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6207596986802557,
+            "median_factor": 2.0286912352016806
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2459879053016412,
+            "median_factor": 3.7738715038205735
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0043851558604502,
+            "median_factor": 7.442354276003264
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-10",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5621441777182385,
+        "median_factor": 1.797097238338134
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9469112889988952,
+        "median_factor": 3.1712580172042473
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.890447680584628,
+        "median_factor": 2.1423302528663255,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6868520346611551,
+            "median_factor": 2.0208936044523007
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7414711786423621,
+            "median_factor": 2.7652214731913265
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6113042409521331,
+            "median_factor": 2.1031623045174337
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2462986949431427,
+            "median_factor": 4.113444606343125
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0217647335213929,
+            "median_factor": 7.476795913930419
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-11",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5572907819518627,
+        "median_factor": 1.6798794064402824
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9532747278367718,
+        "median_factor": 3.298987671636888
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8940263941588454,
+        "median_factor": 2.23063806151043,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6907201197246922,
+            "median_factor": 2.014342640870532
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.751907508276364,
+            "median_factor": 2.903036048788775
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6079157312193417,
+            "median_factor": 2.15755835260099
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2459311952856298,
+            "median_factor": 4.060986089470823
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.029653830008158,
+            "median_factor": 7.488950017526445
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-12",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5714207694134177,
+        "median_factor": 1.7786483874937995
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.918530675119107,
+        "median_factor": 2.9374096600960145
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8812460668860636,
+        "median_factor": 2.247094123849296,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6833203082283382,
+            "median_factor": 2.0325785529809313
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7189709561105939,
+            "median_factor": 2.450276497906612
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6407651315089514,
+            "median_factor": 2.2090401298416538
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2452237659914767,
+            "median_factor": 3.418028545059497
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9834632577941901,
+            "median_factor": 7.048842774492319
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-13",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5659321444205473,
+        "median_factor": 1.761268170646285
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9315301608469346,
+        "median_factor": 3.1644348626199643
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8928681956756762,
+        "median_factor": 2.4225741053396157,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6967862973770089,
+            "median_factor": 2.0028622810829235
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7463883300475286,
+            "median_factor": 2.8040224829578553
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6246999816223451,
+            "median_factor": 2.403643370757384
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2480479352084235,
+            "median_factor": 3.743256705835014
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.012613536052035,
+            "median_factor": 7.267307693290983
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-14",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5649635457903323,
+        "median_factor": 1.8416644929507018
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9380036672847809,
+        "median_factor": 3.2690438700014366
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8988019251884269,
+        "median_factor": 2.557411049035231,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7041927925120629,
+            "median_factor": 1.9928451749070064
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7598070544550869,
+            "median_factor": 3.0011111486376314
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6178262169551348,
+            "median_factor": 2.4800841859563674
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2489687202721287,
+            "median_factor": 3.9346333968317584
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0268098657739326,
+            "median_factor": 7.373877346474099
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-15",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5501236189471869,
+        "median_factor": 1.666565693565914
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9108800061579342,
+        "median_factor": 2.581466220206631
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8821061537686364,
+        "median_factor": 2.285087651985687,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6626250303364385,
+            "median_factor": 2.0437558305326196
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7233018363751563,
+            "median_factor": 2.343634399714597
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6647533291446541,
+            "median_factor": 2.1382813940875036
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2535717929182355,
+            "median_factor": 3.828267288576228
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9713174634978984,
+            "median_factor": 6.938685642107838
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-16",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5387388921740149,
+        "median_factor": 1.8619785211713544
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9306625314543212,
+        "median_factor": 3.019315653230507
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8964011565526069,
+        "median_factor": 2.3204127113777444,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6726908827151534,
+            "median_factor": 2.0267021773760145
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7510937456728086,
+            "median_factor": 2.665772730143015
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6512273563715902,
+            "median_factor": 2.2843873424922556
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2620613380479186,
+            "median_factor": 4.341013752714114
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0062461802137188,
+            "median_factor": 7.324004333928376
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-17",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5346898265235516,
+        "median_factor": 1.7577582794988484
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9431079728743865,
+        "median_factor": 3.2264251278881226
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9041385147298096,
+        "median_factor": 2.4377928257548986,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.6784245569405871,
+            "median_factor": 2.0221104848789326
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7655827704857381,
+            "median_factor": 2.867815936101979
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6455101051732393,
+            "median_factor": 2.3913811511513408
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2664913771907207,
+            "median_factor": 4.396035397601734
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0239893869753087,
+            "median_factor": 7.517404411435204
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-18",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6089015783812131,
+        "median_factor": 1.9542630632586104
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9425258963142686,
+        "median_factor": 3.047680174491005
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8668613925061953,
+        "median_factor": 2.3529379450755625,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7442786393970392,
+            "median_factor": 1.8364229981797808
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6457126647586179,
+            "median_factor": 1.6658846332593606
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5746556237499303,
+            "median_factor": 2.3316169469756214
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2350646310124394,
+            "median_factor": 4.108613318287921
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9824948471835329,
+            "median_factor": 6.273648242270451
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-19",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6133176549699023,
+        "median_factor": 1.9485372094620428
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9472586791781386,
+        "median_factor": 3.06092000184166
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8718105586517105,
+        "median_factor": 2.4181600727251955,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7539182987591962,
+            "median_factor": 1.8684918360694185
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.669062773584365,
+            "median_factor": 1.8229951768968908
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5617013444866162,
+            "median_factor": 2.373941783928172
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2310215503971456,
+            "median_factor": 4.0765552977953705
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9945887075577384,
+            "median_factor": 6.3975116678443
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-20",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6160778884992032,
+        "median_factor": 1.902278520619754
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9492202793230023,
+        "median_factor": 3.0703308409804015
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.874059907734678,
+        "median_factor": 2.433405891641474,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7584697738111481,
+            "median_factor": 1.882992090731266
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6792991995370815,
+            "median_factor": 1.8936098501375995
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5560638754310052,
+            "median_factor": 2.3932688161314286
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2289170796769189,
+            "median_factor": 4.06302686290671
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0000834211623468,
+            "median_factor": 6.4408313465910805
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-21",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5732033621583961,
+        "median_factor": 1.8567627540535259
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9407875987471347,
+        "median_factor": 3.126334645319823
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8745457346362098,
+        "median_factor": 2.27481156497446,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.750081782664007,
+            "median_factor": 2.00345728498776
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6494619376624347,
+            "median_factor": 1.7221706629670857
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6129020740543505,
+            "median_factor": 2.2456555717609863
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2475229700306398,
+            "median_factor": 4.12907336252946
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9710526524585266,
+            "median_factor": 6.26577817123654
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-22",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5787994814608617,
+        "median_factor": 1.8464315965855977
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9502864291879403,
+        "median_factor": 3.278153485789416
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.884695763816233,
+        "median_factor": 2.3659560562718434,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7653191664072622,
+            "median_factor": 2.0016008900963564
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6759205928552964,
+            "median_factor": 1.8963570432485861
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5944063672695841,
+            "median_factor": 2.3872998921627104
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2493819610206243,
+            "median_factor": 4.079063903646173
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9965307224327696,
+            "median_factor": 6.629047031715835
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-23",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5821501496608841,
+        "median_factor": 1.8316236073941239
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9553056298463309,
+        "median_factor": 3.3648009453293257
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8898492779620467,
+        "median_factor": 2.3286273657390897,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7728485108529195,
+            "median_factor": 2.0049085138522384
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6891610280206398,
+            "median_factor": 1.9858649974919127
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5866718521319367,
+            "median_factor": 2.4338902737995496
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2498438216542465,
+            "median_factor": 4.054851251589924
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0087647775016038,
+            "median_factor": 6.789597843696895
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-24",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5377011634993462,
+        "median_factor": 1.721637411059481
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9293461952229721,
+        "median_factor": 2.6535215069874836
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.888443492072492,
+        "median_factor": 2.236957470565667,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.742566828675262,
+            "median_factor": 2.34386879539578
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.674633476373612,
+            "median_factor": 1.8212380743551928
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6620945815595267,
+            "median_factor": 2.199700449293387
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.267470207454725,
+            "median_factor": 4.290691629511964
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9645083792281242,
+            "median_factor": 6.47439105566879
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-25",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5441385065741436,
+        "median_factor": 1.727980283513527
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9477376888958124,
+        "median_factor": 3.202739900252176
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9002963724291628,
+        "median_factor": 2.2755349804130485,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7516755673509238,
+            "median_factor": 2.3454119781244804
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6991307107650736,
+            "median_factor": 2.0285491962475506
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6467614935713061,
+            "median_factor": 2.185687083157146
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2756043027500135,
+            "median_factor": 4.436520499830516
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9944972438973563,
+            "median_factor": 6.9321688200103
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-26",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "multichain",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5484750694391183,
+        "median_factor": 1.6762447101055298
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9587384373758736,
+        "median_factor": 3.4848005270556306
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9066070743939972,
+        "median_factor": 2.3394661019409706,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7560869289701718,
+            "median_factor": 2.367515513091464
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7116959235168957,
+            "median_factor": 2.1405366451452466
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6399778688171491,
+            "median_factor": 2.2603719595222174
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2797944392433103,
+            "median_factor": 4.720466191060509
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0098549157690444,
+            "median_factor": 7.157950209004743
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-27",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6183450624372328,
+        "median_factor": 1.9470222426126211
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 1.0027401682211803,
+        "median_factor": 1.981007077871357
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8955396101754671,
+        "median_factor": 2.1176561146939075,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7455019716125671,
+            "median_factor": 2.03139946349407
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6638009764453278,
+            "median_factor": 1.731691866801316
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6117573297634809,
+            "median_factor": 2.1003683412505665
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2672711726718782,
+            "median_factor": 4.215112374587762
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.030235900058745,
+            "median_factor": 8.033331536934647
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-28",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6141226030030904,
+        "median_factor": 2.192133018155121
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 1.011230961584671,
+        "median_factor": 2.1606122363216334
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.898762355819529,
+        "median_factor": 2.166548908324855,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7536758388678498,
+            "median_factor": 2.0111778724974023
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6812292086190334,
+            "median_factor": 1.8661855472440185
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.594115794034911,
+            "median_factor": 2.1681253196702035
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.264901858376185,
+            "median_factor": 4.203567139330086
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0409804703820693,
+            "median_factor": 7.837540802382314
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-29",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6129916631822313,
+        "median_factor": 2.2840249126387557
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 1.0145753503320512,
+        "median_factor": 2.25542417085851
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9002206895299834,
+        "median_factor": 2.2000242056860917,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7575706965479342,
+            "median_factor": 2.0057354175037974
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.689665542724416,
+            "median_factor": 1.932267781093304
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5864820645572484,
+            "median_factor": 2.2152232359572546
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2631336648184246,
+            "median_factor": 4.175525658512641
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0457146109852928,
+            "median_factor": 7.62666194372642
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-30",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6258488045635499,
+        "median_factor": 1.852556064707331
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9751832943104424,
+        "median_factor": 1.741116546741138
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8961113224029876,
+        "median_factor": 2.1455244034424923,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.750796981954928,
+            "median_factor": 2.0247319515163453
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6591778261329755,
+            "median_factor": 1.7512037445210127
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6338062825769938,
+            "median_factor": 2.1131543056969053
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2712832146850919,
+            "median_factor": 4.141109462024433
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0140645289763097,
+            "median_factor": 7.650861515366968
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-31",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6278746900804054,
+        "median_factor": 1.9590128714497483
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9869082955889011,
+        "median_factor": 1.9257530314475229
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.903095699555841,
+        "median_factor": 2.150996011743871,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7651571162601971,
+            "median_factor": 1.995521776247265
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6825439565607946,
+            "median_factor": 1.9139967755198593
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6089837316801435,
+            "median_factor": 2.2219226689084794
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2711724953032533,
+            "median_factor": 4.089260421750244
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.03505166161901,
+            "median_factor": 7.6861258454519
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-32",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6302404894201149,
+        "median_factor": 2.067522394456963
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9928799414594298,
+        "median_factor": 2.022942963874589
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9067703458553859,
+        "median_factor": 2.209855243085338,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7724340478797097,
+            "median_factor": 1.9857385819146949
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6945914858503721,
+            "median_factor": 1.9992694537449527
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5989172749615085,
+            "median_factor": 2.295912000194103
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2702035106021097,
+            "median_factor": 4.067070418084507
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0450805515694908,
+            "median_factor": 7.468140713633745
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-33",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5810641668020088,
+        "median_factor": 1.8880684419118927
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9515561979130486,
+        "median_factor": 1.5592921575226695
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.896219615618097,
+        "median_factor": 2.2370336732370575,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7276596001837963,
+            "median_factor": 2.036684263457272
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6655111667088821,
+            "median_factor": 1.8015687171936494
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6616493623435524,
+            "median_factor": 2.1954847607549492
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2780309568738744,
+            "median_factor": 4.290460473773883
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0002647956329598,
+            "median_factor": 7.570037799923177
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-34",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.578032984390236,
+        "median_factor": 1.9752256933020398
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.96640214679044,
+        "median_factor": 1.8584833302445656
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9056101173595563,
+        "median_factor": 2.2886727256587722,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7383097422307191,
+            "median_factor": 2.0202988208835895
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6888561717167214,
+            "median_factor": 2.0031657780280887
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6408243044386045,
+            "median_factor": 2.248702615434175
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2831288339191744,
+            "median_factor": 4.45503174942841
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0263177699088264,
+            "median_factor": 7.9517604239995485
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-35",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "chains_missing",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5778042817714302,
+        "median_factor": 2.0347857672192617
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9756024761974522,
+        "median_factor": 2.041391106683338
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9107381465711719,
+        "median_factor": 2.3570759017327862,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7436242375127421,
+            "median_factor": 2.0158913620635226
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7014758566717307,
+            "median_factor": 2.1166609198783704
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6314296873852459,
+            "median_factor": 2.3541796303059535
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2855917931883345,
+            "median_factor": 4.595905857035913
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 1.0395420065805723,
+            "median_factor": 7.86015680630359
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-36",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6865986219192687,
+        "median_factor": 2.680681494121723
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9627030736554447,
+        "median_factor": 3.220429766558694
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8701585305458709,
+        "median_factor": 2.6632282138845893,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8120073853420979,
+            "median_factor": 2.038134701985696
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6661455940263578,
+            "median_factor": 2.013585133856227
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5532363544776128,
+            "median_factor": 1.65095547721759
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2212709293025616,
+            "median_factor": 4.817191231916419
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9650671896153095,
+            "median_factor": 5.18925555151641
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-37",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6924858128029143,
+        "median_factor": 2.625312683970589
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.970635356640299,
+        "median_factor": 3.242786329565019
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8721310770076942,
+        "median_factor": 2.851383456376153,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8248186937513734,
+            "median_factor": 2.086850183105706
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6873070009147283,
+            "median_factor": 2.079437398054572
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5236326643336472,
+            "median_factor": 1.5637274252852666
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2148614215965097,
+            "median_factor": 4.809337398040968
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9745794064865313,
+            "median_factor": 5.220429959397147
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-38",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6957320970466218,
+        "median_factor": 2.6124166668760953
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9741234140615093,
+        "median_factor": 3.214643377934144
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8731141461748514,
+        "median_factor": 2.9542425914165666,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8306825983173342,
+            "median_factor": 2.1109624527695896
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6972155147407876,
+            "median_factor": 2.1013640331752153
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5112445612976066,
+            "median_factor": 1.6249610966352523
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2113389271843416,
+            "median_factor": 4.796179387287175
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9786286822384345,
+            "median_factor": 5.2732055328305165
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-39",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6526572615713839,
+        "median_factor": 2.8333519092330595
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9618504956912224,
+        "median_factor": 3.063885636355359
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8800647663155864,
+        "median_factor": 2.542776117860273,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8341007009325924,
+            "median_factor": 2.4025901303974515
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6601835443236437,
+            "median_factor": 1.8137107319526526
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5916518913981,
+            "median_factor": 1.7906181195476056
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2327711281883307,
+            "median_factor": 4.491518881066981
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9581483909110923,
+            "median_factor": 5.563307696802979
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-40",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6613075852267922,
+        "median_factor": 2.9766745324044988
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.972928233744129,
+        "median_factor": 3.1498615721733114
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8859193619141754,
+        "median_factor": 2.76776374679506,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8434328541524785,
+            "median_factor": 2.4544141555070236
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6865544783135521,
+            "median_factor": 1.9279902692729676
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5645228404194528,
+            "median_factor": 1.8044517300758227
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2315607853522816,
+            "median_factor": 4.485071588696538
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9774331873061632,
+            "median_factor": 5.737048386406761
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-41",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.6643433390070834,
+        "median_factor": 2.9404105633062767
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9782286679652413,
+        "median_factor": 3.1194265693377448
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8892062772172773,
+        "median_factor": 2.842576764106464,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8487295894749589,
+            "median_factor": 2.4818311494139778
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7000449037141471,
+            "median_factor": 2.0329799642793907
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5532847062654814,
+            "median_factor": 1.903347970732787
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2304491519041578,
+            "median_factor": 4.476635546477458
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9865294546847183,
+            "median_factor": 5.806176485203295
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-42",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5741730404525167,
+        "median_factor": 1.6830052788735412
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9358817413892925,
+        "median_factor": 2.183159015856009
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.899170301808442,
+        "median_factor": 2.7105111189457722,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8610155878447767,
+            "median_factor": 3.1211312473877255
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.67286663439635,
+            "median_factor": 1.781523525214466
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6454594643371342,
+            "median_factor": 1.9885305871849766
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2552708874058789,
+            "median_factor": 4.669596513877526
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9514719323564381,
+            "median_factor": 5.540606105529261
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-43",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5783161986739306,
+        "median_factor": 2.0021700786067025
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9559810445428613,
+        "median_factor": 2.547698069820792
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.90850943164247,
+        "median_factor": 2.811224179681079,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8680022506491677,
+            "median_factor": 3.284454395136649
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.6978404848643271,
+            "median_factor": 1.873402557758542
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6241626065959622,
+            "median_factor": 1.9722771331335294
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2609650572240145,
+            "median_factor": 4.661764081376803
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9785378983851176,
+            "median_factor": 5.840332455154655
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-44",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "chains",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5806263827730201,
+        "median_factor": 2.0438162786559824
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9674661124626249,
+        "median_factor": 2.798616824878068
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.9138046280545091,
+        "median_factor": 2.8941121252511315,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.8720604050975155,
+            "median_factor": 3.3653191910297338
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.711024677746857,
+            "median_factor": 1.9692850693558992
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6153555610180445,
+            "median_factor": 2.1068605458673626
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2637578738706343,
+            "median_factor": 4.65599419137764
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9922435646516802,
+            "median_factor": 5.985360819080164
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-45",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5857248257494655,
+        "median_factor": 1.5798920822088733
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.927385008393449,
+        "median_factor": 2.218724794407206
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8768815108200939,
+        "median_factor": 2.230205478464005,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7752188184570791,
+            "median_factor": 2.1496591747691554
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7315167935249318,
+            "median_factor": 2.0782972487160474
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5732235354608098,
+            "median_factor": 1.8008128958572756
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2209534798601431,
+            "median_factor": 4.256778908289968
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9669193143504321,
+            "median_factor": 5.4153600851416765
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-46",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5786803997960525,
+        "median_factor": 1.7358374466428237
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9352021786773147,
+        "median_factor": 2.2907385806266527
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8829261545602687,
+        "median_factor": 2.3182620425482794,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7886435364204062,
+            "median_factor": 2.233143059457392
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7548301601742708,
+            "median_factor": 2.2691621420675587
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5514536935829449,
+            "median_factor": 1.6708836503713889
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2174568049648973,
+            "median_factor": 4.345164530103315
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9836954498679495,
+            "median_factor": 5.766304951269786
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-47",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 0.5,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.57552122677082,
+        "median_factor": 1.8002269974530731
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9385351297107601,
+        "median_factor": 2.36063983297895
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8859185566692015,
+        "median_factor": 2.359509684395145,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7949482233195221,
+            "median_factor": 2.2706490453604795
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7654467683482099,
+            "median_factor": 2.360348876768914
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.543273009596756,
+            "median_factor": 1.623204141040555
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.215662038419876,
+            "median_factor": 4.390117306479995
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9910399560490707,
+            "median_factor": 5.954494949753276
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-48",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5660480359081392,
+        "median_factor": 1.642387463406248
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9176507361877576,
+        "median_factor": 2.5795448212406424
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8735029416765353,
+        "median_factor": 2.115956626274608,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7516888557341141,
+            "median_factor": 2.0402964418866296
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7254607302535959,
+            "median_factor": 1.9678332590755883
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6069390811425852,
+            "median_factor": 2.0031554440058934
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2217873908772188,
+            "median_factor": 3.6209331184499733
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9511683117803433,
+            "median_factor": 5.89945336012862
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-49",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5616490226770914,
+        "median_factor": 1.5982968384980636
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9300119986175545,
+        "median_factor": 2.7277127992765133
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8847800135928262,
+        "median_factor": 2.2022300177346668,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7665687205532065,
+            "median_factor": 2.1234807628054364
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7538072838210782,
+            "median_factor": 2.3438510207670427
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5867931886612897,
+            "median_factor": 1.9196937326393866
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2237298187646424,
+            "median_factor": 3.6885075249634136
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9798142412763094,
+            "median_factor": 6.310014305881505
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-50",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5612368812807259,
+        "median_factor": 1.666609244637173
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9362966595945204,
+        "median_factor": 2.810005556896369
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.890808070409509,
+        "median_factor": 2.2522756421904933,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7745093847160563,
+            "median_factor": 2.1647035957407765
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.768044561601099,
+            "median_factor": 2.548608790229703
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.5796061773045534,
+            "median_factor": 2.097378367070095
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2244641037266508,
+            "median_factor": 3.8647400967051135
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9933513174262568,
+            "median_factor": 6.5120904984347
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-51",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 10,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5455369150495228,
+        "median_factor": 1.5619602388053864
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9107606116595921,
+        "median_factor": 2.4157463773736767
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.874866005337002,
+        "median_factor": 2.307161502627429,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7167443691896606,
+            "median_factor": 2.0888500096545664
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7263726420871233,
+            "median_factor": 2.099786761514612
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6450728335599446,
+            "median_factor": 2.1291982917676555
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.235705965090554,
+            "median_factor": 3.7627027140439315
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9388298583609597,
+            "median_factor": 4.990085380937055
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-52",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 30,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5368253487060209,
+        "median_factor": 1.5974124184200995
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9297928559030125,
+        "median_factor": 2.5579676566738887
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.8899470860868409,
+        "median_factor": 2.417511105017249,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7280523470935484,
+            "median_factor": 2.1929298188469843
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7550147539889946,
+            "median_factor": 2.412015542347791
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6342621177589437,
+            "median_factor": 2.066810579781668
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2440501980740986,
+            "median_factor": 4.263848193382508
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9740604784588316,
+            "median_factor": 5.205922727973646
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "id": "chain-economics-53",
+      "kind": "value",
+      "cohort": "original",
+      "mapping": "original",
+      "terms": [
+        "size",
+        "age_missing",
+        "ethereum",
+        "solana",
+        "category"
+      ],
+      "tuning": {
+        "delta": 1000000,
+        "ridge": 1,
+        "category_ridge": 100,
+        "category_mode": "exchangeable"
+      },
+      "validation": {
+        "n": 19,
+        "rmse_log10": 0.5345779386641821,
+        "median_factor": 1.7033946909564974
+      },
+      "test": {
+        "n": 20,
+        "rmse_log10": 0.9415991670158261,
+        "median_factor": 2.673583170163233
+      },
+      "walk_forward": {
+        "n": 32,
+        "rmse_log10": 0.898148105440263,
+        "median_factor": 2.476669661118076,
+        "folds": [
+          {
+            "train_n": 32,
+            "as_of": "2024-07-08",
+            "n": 6,
+            "rmse_log10": 0.7343682195666292,
+            "median_factor": 2.2453169841658474
+          },
+          {
+            "train_n": 38,
+            "as_of": "2025-01-23",
+            "n": 6,
+            "rmse_log10": 0.7697268319550957,
+            "median_factor": 2.640361605774868
+          },
+          {
+            "train_n": 44,
+            "as_of": "2025-04-11",
+            "n": 7,
+            "rmse_log10": 0.6308529614605872,
+            "median_factor": 2.2879407696491625
+          },
+          {
+            "train_n": 51,
+            "as_of": "2025-09-16",
+            "n": 6,
+            "rmse_log10": 1.2484380485265936,
+            "median_factor": 4.572119745165885
+          },
+          {
+            "train_n": 57,
+            "as_of": "2026-01-26",
+            "n": 7,
+            "rmse_log10": 0.9917783862771002,
+            "median_factor": 5.362922533829085
+          }
+        ]
+      },
+      "passed": false
+    }
+  ]
+}
