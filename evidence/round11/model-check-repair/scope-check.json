@@ -1,11 +1,1 @@
-{
-  "checked_at": "2026-12-12T00:45:34.583Z",
-  "changed_sources": [
-    "scripts/continuation-check.mjs"
-  ],
-  "all_11_production_artifacts_identical_to_before": true,
-  "all_archived_diagnostics_identical_to_before": true,
-  "protected_files_identical_to_before": true,
-  "continuation_trials": 1827,
-  "dashboard_bytes": 63443
-}
+{"note":"Generated diagnostic evidence omitted from the repository to keep the entry source readable; summary in ROUND11-STATUS.md and MODEL.md."}

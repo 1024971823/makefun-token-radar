@@ -1,5 +1,1 @@
-PASS independent fit: Cholesky IRLS, all 300 candidates, two-fold decisions, segment calibration, stages, splits, coefficients, 84 peer predictions, Brier, rank-sum AUC, RMSE, v1.3 and both rejected placebos
-PASS independent board: 198 values, bands and all 128 bootstrap rank ranges
-PASS isolation, duplicate-token grouping, 758-record ledger, checksums and eight-step fee/time/transaction ledgers
-PASS real JSON/CSV Blob exports: 198 rows, scenario values, global ranks and provisional-parentage flags; selected plan cap/horizon projection
-PASS frontend arithmetic, all 198 detail templates, scenario economics, combined filters, global ranks, sorting and views
+Generated diagnostic evidence omitted from the repository; summary in ROUND11-STATUS.md and MODEL.md.

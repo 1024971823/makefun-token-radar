@@ -1,8 +1,1 @@
-{
-  "vendor/makefun-board.ts": "9ca51b6e5cd84fe46cb0efa61e2ea99365a1fb0e21f2b75e6007f977f0dc326e",
-  "screenshots-proof.json": "991672daa19f056d7d2534ad2750b6a8afd659812fafe52a2da63d9de948f06f",
-  "scripts/check.mjs": "6aa7eb746255cb1ab86661ac0c7f4ccf0bce1a3034884536a4f3929afdba5753",
-  "screenshots/01-board.png": "6c409c26e83b6183ddb6bffb51fbd98f92b33504973462f7d9e504265595d3e7",
-  "screenshots/02-detail-rank-1.png": "3520258312157e1feb92dd123e9638406034dc2006676c74d83bd0809f35073a",
-  "screenshots/03-filtered.png": "c54110e2a8a213ed9a1bfe91f6c168fc4c0f46e9286a5fcb97b10d11bce55876"
-}
+{"note":"Generated diagnostic evidence omitted from the repository to keep the entry source readable; summary in ROUND11-STATUS.md and MODEL.md."}
